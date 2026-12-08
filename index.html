@@ -234,6 +234,7 @@
     .ac-grp{display:grid;gap:14px;transition:opacity .2s}
     .ac-grp.off{opacity:.45}
     #acAtrBlk{display:none}
+    .ac input.ac-need{border-color:#FF6B83;box-shadow:0 0 0 3px rgba(255,107,131,.16)}
     .ac input:disabled{opacity:.6}
     .ac-lnk{background:none;border:0;padding:0;color:#F3D27E;text-decoration:underline;cursor:pointer;font-size:.82rem!important;min-height:24px}
     .ac-k6{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
@@ -803,10 +804,10 @@
  <div class="ac-px">
   <div class="ac-row2">
    <div class="ac-f"><label for="acPrice">ราคาเข้า</label><input id="acPrice" type="number" inputmode="decimal" min="0" step="any"></div>
-   <div class="ac-f"><label for="acSlPx">ราคา SL</label><input id="acSlPx" type="number" inputmode="decimal" min="0" step="any" placeholder="ว่าง = ใช้ ATR"></div>
+   <div class="ac-f"><label for="acSlPx">ราคา SL</label><input id="acSlPx" type="number" inputmode="decimal" min="0" step="any" placeholder="จำเป็นต้องใส่"></div>
   </div>
   <div class="ac-f"><label for="acRr">Risk : Reward (TP = ระยะ SL × ค่านี้)</label><input id="acRr" type="number" inputmode="decimal" min="0" step="any"></div>
-  <span class="ac-hint">ใส่ราคาเข้าและราคา SL แล้วระบบคิด Lot และราคา TP ตาม RR ให้ ถ้าเว้นราคา SL ว่าง จะวาง SL ตาม ATR แทน <button type="button" class="ac-lnk" id="acClrPx">ล้างราคา SL</button></span>
+  <span class="ac-hint">ใส่ราคาเข้าและราคา SL (จำเป็นต้องใส่) แล้วระบบคิด Lot และราคา TP ตาม RR ให้</span>
  </div>
  <div id="acAtrBlk" class="ac-grp">
   <div class="ac-f"><label for="acAtr">ค่า ATR (หน่วยราคา)</label><input id="acAtr" type="number" inputmode="decimal" min="0" step="any"><span class="ac-hint">ดูจากอินดิเคเตอร์ ATR(14) บนกราฟ TF ที่เทรด หรือคำนวณจากแท่งเทียนด้านล่าง</span></div>
@@ -852,7 +853,7 @@
 </details></div>
 <div class="ac-band"><details><summary>ทำไมใช้ ATR · สูตร · ข้อควรรู้</summary><div class="ac-notes">
  <div><h3>ทำไมใช้ ATR</h3><p>ATR (Average True Range) คือระยะเหวี่ยงเฉลี่ยต่อแท่ง ถ้าวาง SL ห่างแค่ไม่กี่จุดตอนตลาดเหวี่ยงแรง จะโดนกวาดง่าย การวาง SL ตาม ATR ทำให้ระยะ SL ปรับตามสภาพตลาด</p><p>แล้วปรับ Lot ให้ขาดทุนต่อไม้เป็นเปอร์เซ็นต์เดิมเสมอ ไม่ว่าตลาดจะนิ่งหรือเหวี่ยง</p></div>
- <div><h3>สูตร</h3><p>ระยะ SL = ATR × ตัวคูณ (หรือ |ราคาเข้า − ราคา SL|)<br>ราคา TP = ราคาเข้า ± ระยะ SL × RR<br>จำนวน point = ระยะ ÷ ขนาด 1 point<br>เงินเสี่ยง = ทุน × %ความเสี่ยง<br>ขาดทุนต่อ 1 lot = ระยะ SL × Contract size × เรตแปลงเป็น USD<br>Lot = เงินเสี่ยง ÷ ขาดทุนต่อ 1 lot (ปัดลงตาม Lot step)</p></div>
+ <div><h3>สูตร</h3><p>ระยะ SL = |ราคาเข้า − ราคา SL|<br>ราคา TP = ราคาเข้า ± ระยะ SL × RR<br>จำนวน point = ระยะ ÷ ขนาด 1 point<br>เงินเสี่ยง = ทุน × %ความเสี่ยง<br>ขาดทุนต่อ 1 lot = ระยะ SL × Contract size × เรตแปลงเป็น USD<br>Lot = เงินเสี่ยง ÷ ขาดทุนต่อ 1 lot (ปัดลงตาม Lot step)</p></div>
  <div><h3>ข้อควรรู้</h3><p>ราคาและค่า ATR ตั้งต้นเป็นตัวอย่าง ใส่ค่าจริงจากกราฟก่อนใช้ ยังไม่รวมสเปรด ค่าคอม และ slippage ซึ่งทำให้ขาดทุนจริงมากกว่าที่คำนวณได้</p><p>เครื่องมือนี้ช่วยคิดขนาดไม้เท่านั้น ไม่ใช่คำแนะนำการลงทุน</p></div>
 </div></details></div>
 </div>
@@ -866,7 +867,7 @@
    slab:(a,p,s,r)=>`If SL is hit, you lose <b>${a}</b> = <b>${p}%</b> of your balance (target ${s}% = ${r})`,
    badSL:b=>`The SL price must be ${b?'below':'above'} the entry price for a ${b?'Buy':'Sell'}`,
    badTP:b=>`The TP price must be ${b?'above':'below'} the entry price for a ${b?'Buy':'Sell'}`,
-   incomplete:'Fill in balance, price, ATR or SL price, and contract size',
+   needSL:'Please enter your SL price to calculate the lot size',incomplete:'Fill in balance, price, ATR or SL price, and contract size',
    tooSmall:(raw,min,r)=>`The calculated lot (${raw}) is below the minimum lot ${min}. Trading the minimum would risk ${r}; consider skipping this trade or using a larger balance.`,
    capped:m=>`Capped at the broker's maximum lot (${m})`,
    kpi:['SL distance','TP distance','SL price','TP price','Loss if SL is hit','Profit if TP is hit','Risk : Reward','SL width vs ATR'],
@@ -891,7 +892,7 @@
    slab:(a,p,s,r)=>`ถ้าโดน SL ขาดทุน <b>${a}</b> = <b>${p}%</b> ของทุน (ตั้งไว้ ${s}% = ${r})`,
    badSL:b=>`ราคา SL ต้องอยู่${b?'ต่ำกว่า':'สูงกว่า'}ราคาเข้า (ฝั่ง ${b?'Buy':'Sell'})`,
    badTP:b=>`ราคา TP ต้องอยู่${b?'สูงกว่า':'ต่ำกว่า'}ราคาเข้า (ฝั่ง ${b?'Buy':'Sell'})`,
-   incomplete:'กรอกทุน ราคา ATR/ราคา SL และ Contract size ให้ครบ',
+   needSL:'กรุณาใส่ราคา SL ก่อน แล้วเครื่องจะคำนวณ Lot ให้',incomplete:'กรอกทุน ราคา ATR/ราคา SL และ Contract size ให้ครบ',
    tooSmall:(raw,min,r)=>`Lot ที่คำนวณได้ (${raw}) ต่ำกว่า Lot ขั้นต่ำ ${min} ถ้าเข้าขั้นต่ำจะเสี่ยง ${r} ควรข้ามไม้นี้หรือเพิ่มทุน`,
    capped:m=>`ติดเพดาน Lot สูงสุดของโบรก (${m})`,
    kpi:['SL ห่าง','TP ห่าง','ราคา SL','ราคา TP','ขาดทุนถ้าโดน SL','กำไรถ้าถึง TP','Risk : Reward','SL กว้างกี่เท่า ATR'],
@@ -983,8 +984,10 @@
   const pts=v=>st.pt>0?Math.round(v/st.pt):NaN;
   const dist=v=>`${num(pts(v),0)} point`;
   let lastLot=null;
+  const calcR=()=>st.slPx>0?calc(st):calc({...st,slPx:null,atr:0});
   function render(){
-   const s=SYM[st.sym],r=calc(st),D=stepDec(),pd=s.dec,buy=st.dir==='buy';
+   $('acSlPx').classList.toggle('ac-need',!(st.slPx>0));
+   const s=SYM[st.sym],r=calcR(),D=stepDec(),pd=s.dec,buy=st.dir==='buy';
    $('acRateF').style.display=st.cv==='rate'?'':'none';
    $('acAtrBlk').classList.toggle('off',r.manualSL);
    $('acRr').disabled=r.manualTP;if(r.manualTP)$('acRr').value=Number.isFinite(r.rr)?+r.rr.toFixed(2):'';
@@ -992,7 +995,7 @@
    $('acLot').innerHTML=`${lotTxt}<small>lot</small>`;
    if(lastLot!==null&&lastLot!==lotTxt){$('acLot').classList.add('tick');setTimeout(()=>$('acLot').classList.remove('tick'),150)}lastLot=lotTxt;
    $('acSlabTxt').innerHTML=L.slab(usd(r.actual),num(r.actualPct,2),num(st.risk,2),usd(r.riskAmt));
-   $('acSlabWarn').textContent=r.badSL?L.badSL(buy):r.badTP?L.badTP(buy):
+   $('acSlabWarn').textContent=!(st.slPx>0)?L.needSL:r.badSL?L.badSL(buy):r.badTP?L.badTP(buy):
     !(r.slDist>0&&st.cs>0&&st.bal>0)?L.incomplete:
     r.tooSmall?L.tooSmall(num(r.raw,4),st.minL,usd(r.minRisk)):
     r.capped?L.capped(st.maxL):'';
@@ -1022,6 +1025,7 @@
   const svg=$('acCh');
   function draw(){
    const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+   if(!(st.slPx>0)){svg.innerHTML='';return}
    const c=calc(st);
    if(!(c.perLot>0)){svg.innerHTML='';return}
    const d0=c.slDist,man=c.manualSL,m={l:52,r:18,t:22,b:34},x0=d0*.4,x1=d0*2.6,N=120,D=stepDec(),pd=SYM[st.sym].dec;
@@ -1060,19 +1064,18 @@
   $('acForm').addEventListener('submit',e=>e.preventDefault());
   $('acSym').addEventListener('change',e=>{const k=e.target.value,s=SYM[k];Object.assign(st,{sym:k,cs:s.cs,pt:s.pt,cv:s.cv,price:s.price,atr:s.atr,slPx:null,tpPx:null});fill();atrBox();render()});
   $('acBuy').onclick=()=>{setDir('buy');render()};$('acSell').onclick=()=>{setDir('sell');render()};
-  $('acClrPx').onclick=()=>{st.slPx=null;fill();render();msg(L.backAtr)};
   $('acUseAtr').onclick=()=>{const a=atrBox();if(a){st.atr=+a.toFixed(SYM[st.sym].dec);$('acAtr').value=st.atr;render();msg(L.atrSet)}};
   $('acReset').onclick=()=>{st=fresh(st.sym);fill();atrBox();render();msg(L.resetDone)};
   function msg(t,el='acToast'){$(el).textContent=t;clearTimeout(msg[el]);msg[el]=setTimeout(()=>$(el).textContent='',2500)}
   async function clip(t,el){try{await navigator.clipboard.writeText(t);msg(L.copied,el)}catch(e){msg(L.copyFail,el)}}
   $('acCopy').onclick=()=>{
-   const s=SYM[st.sym],r=calc(st),pd=s.dec;
+   const s=SYM[st.sym],r=calcR(),pd=s.dec;if(!(st.slPx>0)){msg(L.needSL);return}
    clip(`${s.t} ${st.dir==='buy'?'Buy':'Sell'} @ ${num(st.price,pd)}\nLot: ${num(r.lot,stepDec())}\nSL: ${num(r.sl,pd)} (${dist(r.slDist)}${Number.isFinite(r.atrX)?`, ${num(r.atrX,2)}×ATR`:''})\nTP: ${num(r.tp,pd)} (${dist(r.slDist*(r.rr>0?r.rr:0))})\nRR 1:${num(r.rr,2)}\n${L.sum(usd(r.actual),num(r.actualPct,2),usd(st.bal))}`,'acToast');
   };
   const now=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`};
   function saveLog(){try{localStorage.setItem(LKEY,JSON.stringify(log))}catch(e){}}
   $('acAddLog').onclick=()=>{
-   const r=calc(st);
+   if(!(st.slPx>0)){msg(L.needSL);return}const r=calc(st);
    if(!(r.lot>0)||r.badSL||r.badTP){msg(L.cantLog);return}
    log.unshift({id:Date.now(),at:now(),sym:st.sym,dir:st.dir,entry:st.price,sl:r.sl,tp:r.tp,slDist:r.slDist,lot:r.lot,risk:r.actual,rr:r.rr,atrX:Number.isFinite(r.atrX)?r.atrX:null,dec:SYM[st.sym].dec,res:'open',exit:null});
    saveLog();renderLog();msg(L.logged);
