@@ -170,34 +170,90 @@
     @media(max-width:480px){.story .about-social-links{grid-template-columns:1fr}}
     .story .about-social{padding:22px;background:#fbfaf6;border-color:#e7e2d5}.story .about-social-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.story .about-social-link{position:relative;flex-direction:column;justify-content:center;gap:12px;min-width:0;min-height:154px;padding:18px 8px;border-color:#e5dfd0;border-radius:23px;background:#fffefb;text-align:center;box-shadow:none}.story .about-social-link::after{content:none}.story .about-social-link>span:last-child{display:grid;gap:3px;color:#15121a;font-size:1rem;font-weight:400}.story .about-social-link>span:last-child::after{content:'Follow channel';color:#8b806f;font-size:.72rem;font-weight:400}.story .about-social-icon{width:42px;height:42px;flex-basis:42px;border-radius:12px;font-size:.72rem}.story .about-social-link:hover,.story .about-social-link:focus-visible{border-color:#c8b58c;background:#fff;box-shadow:0 14px 30px rgba(78,58,38,.1)}
     @media(max-width:760px){.story .about-social-links{grid-template-columns:1fr 1fr}.story .about-social-link{min-height:140px}}
-    .risk-check{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
-    .risk-form,.risk-result{padding:28px}
-    .risk-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .risk-field{display:grid;gap:7px}
-    .risk-field label{font-weight:400;font-size:.92rem}
-    .risk-field small{color:var(--muted);line-height:1.45}
-    .risk-field input,.risk-field select{width:100%;min-height:50px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:#211d2b;color:var(--text);font:400 1rem 'Kanit',sans-serif;outline:none}
-    .risk-field input:focus,.risk-field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(201,182,255,.15)}
-    .risk-form .btn{width:100%;margin-top:20px}
-    .risk-privacy{margin:14px 0 0;color:var(--muted);font-size:.8rem}
-    .risk-result{min-height:100%;background:linear-gradient(145deg,rgba(253,230,138,.09),rgba(201,182,255,.075))}
-    .risk-result h3{margin:0 0 18px;font-size:1.45rem}
-    .risk-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .risk-metric{padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(11,11,18,.35)}
-    .risk-metric span{display:block;color:var(--muted);font-size:.82rem}
-    .risk-metric strong{display:block;margin-top:4px;color:var(--yellow);font:400 clamp(1.35rem,3vw,2rem) 'Kanit',sans-serif}
-    .risk-guide{margin-top:16px;padding:17px;border-left:3px solid var(--primary);border-radius:0 14px 14px 0;background:rgba(201,182,255,.08)}
+    /* ATR lot size calculator (from the "ATR Lot Size Calculator" artifact), scoped under .ac */
+    .ac{--ac-ink:#FFF4DD;--ac-mut:#A996C4;--ac-line:rgba(180,140,255,.22);--ac-y:#E8BE62;--ac-gold:linear-gradient(135deg,#FFEDB5 0%,#E8BE62 45%,#B8862B 100%);--ac-deep:#1A0B2E;--ac-red:#FF6B83;--ac-grn:#45DC9C;color-scheme:dark;color:var(--ac-ink);font-size:16px;line-height:1.55;font-family:'Kanit',system-ui,sans-serif}
+    .ac *{box-sizing:border-box;min-width:0}
+    .ac h3{font-size:1.2rem;line-height:1.3;color:#F3D27E;margin:0 0 10px;text-wrap:balance;font-weight:500}
+    .ac-main{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:28px;align-items:start}
+    .ac-ctl{display:grid;gap:14px;background:linear-gradient(160deg,rgba(70,36,118,.55),rgba(20,10,36,.6));border:1.5px solid rgba(232,190,98,.45);border-radius:18px;padding:18px}
+    .ac-f{display:grid;gap:4px}
+    .ac-f label,.ac-lab{font-size:.9rem;font-weight:500;color:var(--ac-ink)}
+    .ac-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+    .ac-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .ac input,.ac select,.ac textarea,.ac button{font:inherit;font-size:16px;color:var(--ac-ink)}
+    .ac input,.ac select,.ac textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid rgba(180,140,255,.4);border-radius:10px;background:rgba(10,5,16,.7);outline:none}
+    .ac select option{background:var(--ac-deep)}
+    .ac textarea{min-height:140px;font:14px/1.4 ui-monospace,Consolas,monospace;resize:vertical}
+    .ac input:focus-visible,.ac select:focus-visible,.ac textarea:focus-visible,.ac button:focus-visible,.ac summary:focus-visible{outline:3px solid var(--ac-y);outline-offset:1px}
+    .ac-rng{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center}
+    .ac input[type=range]{accent-color:var(--ac-y);padding:0;border:0;background:none;min-height:32px}
+    .ac-seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(180,140,255,.4);border-radius:10px;overflow:hidden}
+    .ac-seg button{min-height:44px;border:0;background:rgba(10,5,16,.7);cursor:pointer;font-weight:600}
+    .ac-seg button[aria-pressed=true]{background:var(--ac-gold);color:var(--ac-deep)}
+    .ac-hint{font-size:.82rem;color:var(--ac-mut);line-height:1.5}
+    .ac details{border-top:1px solid var(--ac-line);padding-top:10px}
+    .ac summary{cursor:pointer;font-weight:600;min-height:32px;color:#F3D27E}
+    .ac details .ac-f{margin-top:10px}
+    .ac-btns{display:flex;flex-wrap:wrap;gap:8px}
+    .ac-btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid rgba(232,190,98,.6);background:transparent;cursor:pointer;font-weight:600}
+    .ac-btn.pri{background:var(--ac-gold);color:var(--ac-deep);border-color:transparent}
+    .ac-btn:hover{filter:brightness(1.12)}
+    .ac-res{display:grid;gap:18px}
+    .ac-slab{background:var(--ac-gold);color:var(--ac-deep);box-shadow:0 18px 50px rgba(0,0,0,.45);border-radius:18px;padding:20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end}
+    .ac-big{font-size:clamp(56px,8vw,104px);font-weight:700;line-height:.95;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .ac-big small{font-size:.28em;letter-spacing:0;margin-left:6px}
+    .ac-slab p{margin:0;font-size:.95rem;line-height:1.5}
+    .ac-slab b{white-space:nowrap;display:inline;font-weight:700;color:inherit;font-size:inherit;line-height:inherit}
+    .ac-warn{color:#7A0E24;font-weight:600}
+    .ac-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--ac-line);border:1px solid var(--ac-line);border-radius:14px;overflow:hidden}
+    .ac-kpi{background:#160B26;padding:12px 14px}
+    .ac-kpi span{display:block;font-size:.82rem;color:var(--ac-mut)}
+    .ac-kpi b{display:block;font-size:1.35rem;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ac-ink)}
+    .ac-kpi.r b{color:var(--ac-red)}
+    .ac-kpi.g b{color:var(--ac-grn)}
+    .ac-map{display:grid;gap:6px}
+    .ac-bar{display:flex;height:44px;border-radius:10px;overflow:hidden;font-size:.82rem;font-weight:600}
+    .ac-bar div{display:flex;align-items:center;justify-content:center;color:var(--ac-deep);white-space:nowrap;overflow:hidden}
+    .ac-ends{display:flex;justify-content:space-between;font-size:.88rem;gap:8px;flex-wrap:wrap}
+    .ac-ends b{white-space:nowrap;display:inline;color:var(--ac-ink)}
+    .ac-fig{position:relative;min-height:300px;border:1px solid var(--ac-line);border-radius:14px;background:rgba(10,5,16,.5)}
+    .ac-fig>svg{position:absolute;inset:0;width:100%;height:100%}
+    .ac svg text{font:13px 'Kanit',sans-serif;fill:var(--ac-mut);paint-order:stroke;stroke:#0F0719;stroke-width:4px}
+    .ac-work{background:rgba(70,36,118,.32);border:1px solid var(--ac-line)!important;border-radius:14px;padding:14px 16px!important;font-size:.95rem}
+    .ac-work ol{margin:6px 0 0;padding-left:22px}
+    .ac-work li{margin:2px 0;padding:0;color:var(--ac-ink);font-size:.95rem;line-height:1.6}
+    .ac-work li::before{content:none}
+    .ac-work b{display:inline;color:#F3D27E}
+    .ac-band{margin-top:28px;padding-top:20px;border-top:1px solid var(--ac-line)}
+    .ac-band>details{border:0;padding:0}
+    .ac-band>details>summary{font-size:1.1rem;min-height:40px}
+    .ac-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:20px;font-size:.95rem;margin-top:14px}
+    .ac-notes p{margin:0 0 8px;color:#ded8e7;line-height:1.65}
+    .ac-px{display:grid;gap:10px;padding:12px;border:1.5px solid rgba(232,190,98,.35);border-radius:14px;background:rgba(10,5,16,.35)}
+    .ac-grp{display:grid;gap:14px;transition:opacity .2s}
+    .ac-grp.off{opacity:.45}
+    .ac input:disabled{opacity:.6}
+    .ac-lnk{background:none;border:0;padding:0;color:#F3D27E;text-decoration:underline;cursor:pointer;font-size:.82rem!important;min-height:24px}
+    .ac-k6{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+    @media(min-width:760px){.ac-k6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(min-width:1100px){.ac-k6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+    .ac-scroll{overflow-x:auto;border:1px solid var(--ac-line);border-radius:14px}
+    .ac table{width:100%;border-collapse:collapse;font-size:.88rem}
+    .ac th,.ac td{padding:8px 10px;border-bottom:1px solid var(--ac-line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .ac th{color:var(--ac-mut);font-weight:500;background:#160B26}
+    .ac th:nth-child(-n+3),.ac td:nth-child(-n+3){text-align:left}
+    .ac table select,.ac table input{min-height:36px;width:auto;font-size:14px;padding:4px 8px}
+    .ac table input{width:110px;margin-left:6px}
+    .ac .up{color:var(--ac-grn);font-weight:600}
+    .ac .dn{color:var(--ac-red);font-weight:600}
+    .ac-del{background:none;border:1px solid var(--ac-line);border-radius:8px;color:var(--ac-mut)!important;cursor:pointer;min-height:36px;padding:4px 10px}
+    .ac-empty{padding:18px;border:1px dashed var(--ac-line);border-radius:14px;color:var(--ac-mut);margin:0}
+    @media(min-width:1180px){.ac-kpis:not(.ac-k6){grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .ac-toast{min-height:20px;font-size:.82rem;color:var(--ac-grn)}
+    @media(max-width:860px){.ac-main{grid-template-columns:minmax(0,1fr)}.ac-res{order:-1}}
+    @media(max-width:600px){.ac-slab{grid-template-columns:minmax(0,1fr);padding:18px}.ac-fig{min-height:240px}.ac-ctl{padding:14px}}
+    @media(prefers-reduced-motion:no-preference){.ac-big{transition:transform .15s}.ac-big.tick{transform:scale(1.03)}}
     .risk-note{margin:16px 0 0;color:var(--muted);font-size:.8rem}
-    .risk-lot-label{color:var(--muted);font-size:1rem}
-    .risk-lot-main{display:block;margin:62px 0 26px;color:var(--yellow);font:400 clamp(2.2rem,5vw,3.6rem) 'Kanit',sans-serif}
-    .risk-summary{margin:0;border-top:1px solid var(--line)}
-    .risk-summary div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
-    .risk-summary dt{font-weight:400}.risk-summary dd{margin:0;font:400 1.08rem 'Kanit',sans-serif;text-align:right}
-    .risk-level-badge{display:inline-flex;margin-top:22px;padding:8px 14px;border:1px solid rgba(69,212,131,.42);border-radius:999px;background:rgba(69,212,131,.14);color:var(--green);font-weight:400}
-    .risk-level-badge[data-risk-tone="moderate"]{border-color:rgba(244,207,107,.68);background:rgba(217,168,43,.14);color:#f4cf6b;box-shadow:0 0 16px rgba(217,168,43,.08)}
-    .risk-level-badge[data-risk-tone="high"]{border-color:rgba(255,112,122,.68);background:rgba(210,54,67,.14);color:#ff7e88;box-shadow:0 0 16px rgba(210,54,67,.08)}
-    .risk-analysis{grid-column:1/-1;padding:25px 28px;border-left:3px solid var(--primary)}
-    .risk-analysis h3{margin:0 0 8px;color:var(--yellow)}.risk-analysis p{margin:0;color:#ded8e7}
     /* Premium embedded student story */
     .student-video{position:relative;padding:14px;border:1px solid rgba(253,230,138,.28);border-radius:32px;background:linear-gradient(145deg,rgba(253,230,138,.08),rgba(201,182,255,.08) 48%,rgba(255,255,255,.025));box-shadow:0 28px 72px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.08);overflow:hidden}
     .student-video::before{content:"";position:absolute;width:240px;height:240px;right:-90px;top:-110px;border-radius:50%;background:rgba(201,182,255,.16);filter:blur(42px);pointer-events:none}
@@ -220,7 +276,6 @@
     .review-nav:focus-visible,.review-stage:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
     @keyframes review-reveal{from{opacity:.35;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
     .review-context{margin-top:18px;padding:16px 18px;border-left:3px solid var(--primary);border-radius:0 14px 14px 0;color:var(--muted);background:rgba(201,182,255,.07)}
-    @media(max-width:760px){.risk-check,.risk-fields{grid-template-columns:1fr}.risk-form,.risk-result{padding:21px}}
     @media(max-width:860px){.review-stage{min-height:500px}.review-stage img{height:430px}.review-stage-bar{left:24px;right:24px;bottom:24px}}
     @media(max-width:560px){.student-video{padding:9px;border-radius:23px}.student-video-head{align-items:flex-start;flex-wrap:wrap;gap:8px;padding:8px 7px 13px}.student-video-head>div{flex:1 1 100%}.student-video-frame{border-radius:16px}.student-video-link{font-size:.76rem}.student-story-note{margin:13px 7px 4px}}
     @media(max-width:520px){.review-stage{min-height:410px;padding:14px;border-radius:21px}.review-stage img{height:355px}.review-stage-bar{left:20px;right:20px;bottom:18px}.review-controls{gap:8px}.review-nav{min-width:0;flex:1;padding-inline:10px;font-size:.84rem}}
@@ -284,8 +339,6 @@
     .card p,.card li{line-height:1.72}
     .proofcard h3{line-height:1.36;margin:0 0 13px}
     .proofcard p{line-height:1.78}
-    .risk-analysis h3{line-height:1.4;margin:0 0 10px}
-    .risk-analysis p{line-height:1.72}
     .student-video-head b{line-height:1.55}
     .faq-q{line-height:1.55}
     .faq-a{line-height:1.78}
@@ -637,8 +690,6 @@
     .review-stage{min-height:clamp(470px,48vw,580px);padding:clamp(18px,2vw,26px)}
     .review-stage img{height:clamp(400px,43vw,510px)}
     .review-context{margin-top:14px;padding:14px 17px}
-    .risk-form,.risk-result{padding:clamp(21px,2.3vw,28px)}
-    .risk-metric{padding:14px}.risk-guide{margin-top:13px;padding:15px}.risk-analysis{padding:21px 24px}
     .cta{padding:clamp(44px,5vw,60px) clamp(18px,3vw,28px)}
     .cta h2{font-size:clamp(2.05rem,4vw,4rem);line-height:1.15}
     footer{padding:34px 0}
@@ -703,7 +754,315 @@
 <div class="hero-card"><video class="hero-video" width="720" height="720" autoplay muted loop playsinline controls preload="metadata" poster="assets/hero-real-coaching.jpg" aria-label="PU MoneyMind introduction video"><source src="assets/risk-first-hero.mp4" type="video/mp4">Your browser does not support video playback.</video></div>
     </div><div class="wrap"><div class="proofbar" aria-label="Program information"><div class="proofitem"><b>8+ years</b><span>Experience in investing*</span></div><div class="proofitem"><b>2,000+</b><span>Cumulative Community members*</span></div><div class="proofitem"><b>30+</b><span>Master Class lessons</span></div><div class="proofitem"><b>Weekly</b><span>Scheduled live activities</span></div></div><p class="source-note">*Information supplied by PU MoneyMind as of 29 July 2026. Figures are provided for context and do not guarantee student outcomes.</p></div></section>
 
-    <section id="risk-check" data-page="1"><div class="wrap"><div class="heading"><span class="eyebrow">XAUUSD risk calculator</span><h2>Before you place a trade, let us check your lot size</h2><p>Add your balance, the risk you are comfortable with and your stop-loss distance. We will give you a quick XAUUSD lot-size estimate.</p></div><div class="risk-check"><form class="risk-form panel" id="riskCalculator"><div class="risk-fields"><div class="risk-field"><label for="riskCapital">Account balance (USD)</label><input id="riskCapital" name="capital" type="number" min="1" step="any" value="1000" inputmode="decimal" required></div><div class="risk-field"><label for="riskPercent">Risk per trade (%)</label><input id="riskPercent" name="riskPercent" type="number" min="0.1" max="10" step="0.1" value="1" inputmode="decimal" required></div><div class="risk-field"><label for="stopDistance">Stop-loss distance</label><input id="stopDistance" name="stopDistance" type="number" min="0.01" step="any" value="3" inputmode="decimal" required></div><div class="risk-field"><label for="stopUnit">Stop-loss unit</label><select id="stopUnit" name="stopUnit"><option value="price" selected>USD price distance (e.g. 3.00)</option><option value="points">Points (100 points = $1)</option></select></div></div><button class="btn" type="submit">Calculate lot size</button><p class="risk-privacy">Illustrative XAUUSD formula: 1 lot = 100 oz; minimum lot and step = 0.01. Calculations run on your device and are not stored.</p></form><aside class="risk-result panel" id="riskResult" aria-live="polite"><span class="risk-lot-label">A lot-size guide to start from</span><strong class="risk-lot-main" id="riskLot">—</strong><dl class="risk-summary"><div><dt>Amount at risk</dt><dd id="riskAmount">—</dd></div><div><dt>SL distance used</dt><dd id="riskDistance">—</dd></div><div><dt>Risk per trade</dt><dd id="riskPercentResult">—</dd></div></dl><span class="risk-level-badge" id="riskLevel">Enter values to begin</span><p class="risk-note">Lot size is rounded down in 0.01 increments so it does not exceed the formula-based risk amount. Spread, commission and slippage are not included.</p></aside><article class="risk-analysis panel"><h3>Let us look at the big picture</h3><p id="riskGuide">Complete the fields above and we will show you a quick risk overview.</p></article></div><p class="risk-note">Results are educational estimates, not investment advice or a guarantee against loss. XAUUSD contract size and conditions vary by broker; verify the instrument specification before trading.</p></div></section>
+    <section id="risk-check" data-page="1"><div class="wrap"><div class="heading"><span class="eyebrow">ATR lot size calculator</span><h2>Size your lot to market volatility (ATR)</h2><p>When the market swings harder, your Stop Loss needs more room and your lot needs to shrink, so every trade risks the same amount. Enter your balance, risk and ATR to see the lot size straight away.</p></div>
+<div class="ac" id="acRoot"><div class="ac-main">
+<form class="ac-ctl" id="acForm" autocomplete="off">
+ <div class="ac-row2">
+  <div class="ac-f"><label for="acSym">Instrument</label><select id="acSym"></select></div>
+  <div class="ac-f"><label for="acBal">Account balance (USD)</label><input id="acBal" type="number" inputmode="decimal" min="0" step="any"></div>
+ </div>
+ <div class="ac-f"><span class="ac-lab">Side</span><div class="ac-seg" role="group" aria-label="Side"><button type="button" id="acBuy" aria-pressed="true">Buy</button><button type="button" id="acSell" aria-pressed="false">Sell</button></div></div>
+ <div class="ac-f"><label for="acRisk">Risk per trade (% of balance)</label><div class="ac-rng"><input id="acRiskR" type="range" min="0.1" max="5" step="0.05" aria-label="Risk per trade"><input id="acRisk" type="number" inputmode="decimal" min="0" step="any"></div></div>
+ <div class="ac-px">
+  <div class="ac-row2">
+   <div class="ac-f"><label for="acPrice">Entry price</label><input id="acPrice" type="number" inputmode="decimal" min="0" step="any"></div>
+   <div class="ac-f"><label for="acSlPx">SL price</label><input id="acSlPx" type="number" inputmode="decimal" min="0" step="any" placeholder="Empty = use ATR"></div>
+  </div>
+  <div class="ac-f"><label for="acRr">Risk : Reward (TP = SL distance × this)</label><input id="acRr" type="number" inputmode="decimal" min="0" step="any"></div>
+  <span class="ac-hint">Enter an entry and SL price and the tool works out the lot and the TP price from your RR. Leave the SL price empty to place the SL by ATR instead. <button type="button" class="ac-lnk" id="acClrPx">Clear SL price</button></span>
+ </div>
+ <div id="acAtrBlk" class="ac-grp">
+  <div class="ac-f"><label for="acAtr">ATR value (price units)</label><input id="acAtr" type="number" inputmode="decimal" min="0" step="any"><span class="ac-hint">Read it from the ATR(14) indicator on the timeframe you trade, or calculate it from candles below.</span></div>
+  <div class="ac-f"><label for="acMult">ATR multiplier for the Stop Loss</label><div class="ac-rng"><input id="acMultR" type="range" min="0.5" max="4" step="0.1" aria-label="ATR multiplier"><input id="acMult" type="number" inputmode="decimal" min="0" step="any"></div><span class="ac-hint">1.5–2× is common. Not used when you enter an SL price.</span></div>
+ </div>
+ <details><summary>Contract specification (check with your broker)</summary>
+  <div class="ac-row2">
+   <div class="ac-f"><label for="acCs">Contract size per lot</label><input id="acCs" type="number" min="0" step="any"></div>
+   <div class="ac-f"><label for="acPt">Size of 1 point</label><input id="acPt" type="number" min="0" step="any"></div>
+  </div>
+  <div class="ac-f"><label for="acCv">Quote currency</label><select id="acCv"><option value="usd">USD (e.g. XXXUSD)</option><option value="inv">Other, USD base (USDXXX)</option><option value="rate">Other, enter a rate</option></select></div>
+  <div class="ac-f" id="acRateF"><label for="acRate">1 unit of quote currency = USD</label><input id="acRate" type="number" min="0" step="any"></div>
+  <div class="ac-row3">
+   <div class="ac-f"><label for="acStep">Lot step</label><input id="acStep" type="number" min="0" step="any"></div>
+   <div class="ac-f"><label for="acMinL">Min lot</label><input id="acMinL" type="number" min="0" step="any"></div>
+   <div class="ac-f"><label for="acMaxL">Max lot</label><input id="acMaxL" type="number" min="0" step="any"></div>
+  </div>
+  <p class="ac-hint">In MT4/MT5, right-click the symbol → Specification to see Contract size and Digits (1 point = one step in the last digit, e.g. gold with 2 digits = 0.01). Brokers can differ.</p>
+ </details>
+ <details><summary>Calculate ATR from candles</summary>
+  <div class="ac-f"><label for="acOhlc">Paste candles oldest → newest, one per line (High Low Close or Open High Low Close)</label><textarea id="acOhlc" spellcheck="false"></textarea><span class="ac-hint">The default candles are made-up samples. Paste your real data over them.</span></div>
+  <div class="ac-row2"><div class="ac-f"><label for="acPer">ATR period</label><input id="acPer" type="number" min="1" step="1"></div><div class="ac-f"><span class="ac-lab">ATR result (Wilder)</span><b id="acAtrOut" style="font-size:1.35rem;padding-top:6px;font-weight:600">–</b></div></div>
+  <div class="ac-btns" style="margin-top:8px"><button class="ac-btn" type="button" id="acUseAtr">Use this ATR</button></div>
+ </details>
+ <div class="ac-btns"><button class="ac-btn pri" type="button" id="acAddLog">Save this trade to my log</button><button class="ac-btn" type="button" id="acCopy">Copy summary</button><button class="ac-btn" type="button" id="acReset">Reset to defaults</button></div>
+ <div class="ac-toast" id="acToast" role="status"></div>
+</form>
+<div class="ac-res" aria-live="polite">
+ <div class="ac-slab"><div class="ac-big" id="acLot">0.00<small>lot</small></div><div><p id="acSlabTxt"></p><p id="acSlabWarn" class="ac-warn"></p></div></div>
+ <div class="ac-kpis" id="acKpis"></div>
+ <div class="ac-map"><h3 id="acMapH">Trade plan</h3><div class="ac-bar" id="acBar"></div><div class="ac-ends" id="acEnds"></div></div>
+ <div><h3 id="acChH">Higher ATR, smaller lot</h3><div class="ac-fig" id="acFig"><svg id="acCh" role="img" aria-label="Chart of lot size against ATR"></svg></div></div>
+ <details class="ac-work"><summary>Show the working (this trade's numbers)</summary><ol id="acWork"></ol></details>
+</div>
+</div>
+<div class="ac-band"><details><summary>Trade log <span id="acLogCnt" class="ac-hint"></span></summary>
+ <p class="ac-hint" style="margin:10px 0 0">Press "Save this trade to my log" each time you enter a trade, then come back and set the result when it closes. Data stays in this browser only. Use "Copy as CSV" to paste it into Google Sheets or Excel as a backup.</p>
+ <div class="ac-kpis ac-k6" id="acLogKp"></div>
+ <p id="acLogEmpty" class="ac-empty">No trades saved yet</p>
+ <div id="acLogWrap"><div class="ac-scroll"><table><thead><tr><th>Date/time</th><th>Instrument</th><th>Side</th><th>Entry</th><th>SL</th><th>TP</th><th>Lot</th><th>Risk</th><th>RR</th><th>SL/ATR</th><th>Result</th><th>R</th><th>P/L</th><th></th></tr></thead><tbody id="acLogBody"></tbody></table></div></div>
+ <div class="ac-btns" style="margin-top:12px"><button class="ac-btn" type="button" id="acCsv">Copy as CSV</button><button class="ac-btn" type="button" id="acUndo" hidden>Restore deleted trade</button><button class="ac-btn" type="button" id="acClrLog">Clear all trades</button></div>
+ <div class="ac-toast" id="acLtoast" role="status"></div>
+</details></div>
+<div class="ac-band"><details><summary>Why ATR · Formula · Good to know</summary><div class="ac-notes">
+ <div><h3>Why ATR</h3><p>ATR (Average True Range) is the average range of a candle. A Stop Loss only a few points away is easily hit when the market swings hard; placing it by ATR lets the SL distance adapt to conditions.</p><p>The lot is then adjusted so each trade risks the same percentage, whether the market is calm or volatile.</p></div>
+ <div><h3>Formula</h3><p>SL distance = ATR × multiplier (or |entry − SL price|)<br>TP price = entry ± SL distance × RR<br>Points = distance ÷ size of 1 point<br>Risk amount = balance × risk %<br>Loss per lot = SL distance × contract size × USD rate<br>Lot = risk amount ÷ loss per lot (rounded down to the lot step)</p></div>
+ <div><h3>Good to know</h3><p>The starting prices and ATR values are examples; enter real values from your chart before use. Spread, commission and slippage are not included and can make the real loss larger than calculated.</p><p>This tool only helps you size a position. It is not investment advice.</p></div>
+</div></details></div>
+</div>
+<p class="risk-note">These figures are for planning practice only. They are not investment advice or a guarantee against loss. Starting prices and ATR values are examples, and contract sizes vary by broker, so check the instrument specification before using it live. · Calculations run on your device; any trades you save stay in this browser only.</p></div></section>
+  <script>
+  (()=>{
+  const root=document.getElementById('acRoot');if(!root)return;
+  const EN=document.documentElement.lang==='en';
+  const L=EN?{
+   gold:'Gold (XAUUSD)',custom:'Custom',
+   slab:(a,p,s,r)=>`If SL is hit, you lose <b>${a}</b> = <b>${p}%</b> of your balance (target ${s}% = ${r})`,
+   badSL:b=>`The SL price must be ${b?'below':'above'} the entry price for a ${b?'Buy':'Sell'}`,
+   badTP:b=>`The TP price must be ${b?'above':'below'} the entry price for a ${b?'Buy':'Sell'}`,
+   incomplete:'Fill in balance, price, ATR or SL price, and contract size',
+   tooSmall:(raw,min,r)=>`The calculated lot (${raw}) is below the minimum lot ${min}. Trading the minimum would risk ${r}; consider skipping this trade or using a larger balance.`,
+   capped:m=>`Capped at the broker's maximum lot (${m})`,
+   kpi:['SL distance','TP distance','SL price','TP price','Loss if SL is hit','Profit if TP is hit','Risk : Reward','SL width vs ATR'],
+   entry:'Entry',plan:'Trade plan',
+   chDef:'Wider SL, smaller lot',
+   chMan:(d,l)=>`If the SL doubles to ${d}, the lot drops to ${l} and the risk per trade stays the same`,
+   chAtr:(a,l)=>`If ATR doubles to ${a}, the lot drops to ${l} and the risk per trade stays the same`,
+   wRisk:'Risk amount',wSl:'SL distance',wTp:'TP distance',wRr:'RR',wPer:'Loss per lot',wRound:s=>`rounded down to step ${s}`,wAtrX:(x,a)=>`(= ${x}× ATR ${a})`,
+   now:l=>`Now ${l} lot`,axis:m=>`X = ${m?'SL distance (points)':'ATR'} · Y = Lot`,
+   need:(n,m)=>`Need at least ${n} candles (have ${m})`,
+   backAtr:'SL is placed by ATR again',atrSet:'ATR value applied',resetDone:'Reset to defaults',copied:'Copied',copyFail:'Copy is not available in this window',
+   cantLog:'Cannot save yet: check the SL/TP prices and lot first',logged:'Saved (see Trade log below)',deleted:'Deleted',cleared:'Cleared',
+   sum:(r,p,b)=>`Risk: ${r} (${p}% of ${b} balance)`,
+   RES:{open:'Open',tp:'Hit TP',sl:'Hit SL',be:'Breakeven',man:'Closed manually'},
+   cnt:(n,w)=>`(${n} trades · Win rate ${w})`,none:'(no trades saved yet)',
+   st:['Closed trades','Win rate','Average planned RR','Average result per trade','Total P/L','Profit factor'],openN:n=>` (+${n} open)`,
+   resAria:'Trade result',exitPh:'Exit price',del:'Delete',delAria:'Delete this trade',
+   csvH:'Date/time,Instrument,Side,Entry,SL,TP,Lot,Risk USD,RR,SL/ATR,Result,Exit price,R,P/L USD',
+   clrAsk:'Click again to confirm',clr:'Clear all trades'
+  }:{
+   gold:'ทองคำ (XAUUSD)',custom:'กำหนดเอง',
+   slab:(a,p,s,r)=>`ถ้าโดน SL ขาดทุน <b>${a}</b> = <b>${p}%</b> ของทุน (ตั้งไว้ ${s}% = ${r})`,
+   badSL:b=>`ราคา SL ต้องอยู่${b?'ต่ำกว่า':'สูงกว่า'}ราคาเข้า (ฝั่ง ${b?'Buy':'Sell'})`,
+   badTP:b=>`ราคา TP ต้องอยู่${b?'สูงกว่า':'ต่ำกว่า'}ราคาเข้า (ฝั่ง ${b?'Buy':'Sell'})`,
+   incomplete:'กรอกทุน ราคา ATR/ราคา SL และ Contract size ให้ครบ',
+   tooSmall:(raw,min,r)=>`Lot ที่คำนวณได้ (${raw}) ต่ำกว่า Lot ขั้นต่ำ ${min} ถ้าเข้าขั้นต่ำจะเสี่ยง ${r} ควรข้ามไม้นี้หรือเพิ่มทุน`,
+   capped:m=>`ติดเพดาน Lot สูงสุดของโบรก (${m})`,
+   kpi:['SL ห่าง','TP ห่าง','ราคา SL','ราคา TP','ขาดทุนถ้าโดน SL','กำไรถ้าถึง TP','Risk : Reward','SL กว้างกี่เท่า ATR'],
+   entry:'เข้า',plan:'แผนการเทรด',
+   chDef:'SL ยิ่งกว้าง Lot ยิ่งเล็ก',
+   chMan:(d,l)=>`ถ้า SL กว้างเป็น 2 เท่า (${d}) Lot จะเหลือ ${l} ขาดทุนต่อไม้ยังเท่าเดิม`,
+   chAtr:(a,l)=>`ถ้า ATR พุ่งเป็น 2 เท่า (${a}) Lot จะเหลือ ${l} ขาดทุนต่อไม้ยังเท่าเดิม`,
+   wRisk:'เงินเสี่ยง',wSl:'ระยะ SL',wTp:'ระยะ TP',wRr:'RR',wPer:'ขาดทุนต่อ 1 lot',wRound:s=>`ปัดลงตาม step ${s}`,wAtrX:(x,a)=>`(= ${x} เท่าของ ATR ${a})`,
+   now:l=>`ตอนนี้ ${l} lot`,axis:m=>`แกนนอน = ${m?'ระยะ SL (point)':'ค่า ATR'} · แกนตั้ง = Lot`,
+   need:(n,m)=>`ต้องมีอย่างน้อย ${n} แท่ง (มี ${m})`,
+   backAtr:'กลับไปวาง SL ตาม ATR แล้ว',atrSet:'ใส่ค่า ATR แล้ว',resetDone:'กลับเป็นค่าเริ่มต้นแล้ว',copied:'คัดลอกแล้ว',copyFail:'คัดลอกไม่ได้ในหน้าต่างนี้',
+   cantLog:'ยังบันทึกไม่ได้ ตรวจราคา SL/TP และ Lot ก่อน',logged:'บันทึกลงสถิติแล้ว (ดูที่ สถิติการเทรด ด้านล่าง)',deleted:'ลบแล้ว',cleared:'ล้างแล้ว',
+   sum:(r,p,b)=>`เสี่ยง: ${r} (${p}% ของทุน ${b})`,
+   RES:{open:'ยังเปิดอยู่',tp:'ถึง TP',sl:'โดน SL',be:'เสมอตัว',man:'ปิดเอง'},
+   cnt:(n,w)=>`(${n} ไม้ · Win rate ${w})`,none:'(ยังไม่มีไม้ที่บันทึก)',
+   st:['ไม้ที่ปิดแล้ว','Win rate','RR เฉลี่ยที่วาง','ได้เฉลี่ยต่อไม้','กำไร/ขาดทุนรวม','Profit factor'],openN:n=>` (+${n} เปิดอยู่)`,
+   resAria:'ผลของไม้',exitPh:'ราคาที่ปิด',del:'ลบ',delAria:'ลบไม้นี้',
+   csvH:'วันเวลา,สินค้า,ฝั่ง,ราคาเข้า,SL,TP,Lot,เสี่ยง USD,RR,SL/ATR,ผล,ราคาปิด,R,กำไร USD',
+   clrAsk:'กดอีกครั้งเพื่อยืนยันการล้าง',clr:'ล้างสถิติทั้งหมด'
+  };
+  function calc(p){
+   const sgn=p.dir==='sell'?-1:1;
+   const manualSL=p.slPx>0,manualTP=p.tpPx>0;
+   const slDist=manualSL?sgn*(p.price-p.slPx):p.atr*p.mult;
+   const badSL=manualSL&&!(slDist>0);
+   const rr=manualTP?(slDist>0?sgn*(p.tpPx-p.price)/slDist:NaN):p.rr;
+   const badTP=manualTP&&!(rr>0);
+   const conv=p.cv==='usd'?1:p.cv==='inv'?(p.price>0?1/p.price:0):p.rate;
+   const perLot=slDist>0?slDist*p.cs*conv:0;
+   const riskAmt=p.bal*p.risk/100;
+   const raw=perLot>0?riskAmt/perLot:0;
+   let lot=p.step>0?Math.floor(raw/p.step+1e-9)*p.step:raw;
+   let capped=false,tooSmall=false;
+   if(p.maxL>0&&lot>p.maxL){lot=p.maxL;capped=true}
+   if(lot<p.minL-1e-12){tooSmall=raw>0;lot=0}
+   const rrOk=rr>0?rr:0;
+   return{sgn,manualSL,manualTP,badSL,badTP,slDist,rr,conv,perLot,riskAmt,raw,lot,capped,tooSmall,actual:lot*perLot,actualPct:p.bal>0?lot*perLot/p.bal*100:0,
+    sl:manualSL?p.slPx:p.price-sgn*slDist,tp:manualTP?p.tpPx:p.price+sgn*slDist*rrOk,reward:lot*perLot*rrOk,perPoint:lot*p.cs*conv,minRisk:p.minL*perLot,
+    atrX:p.atr>0&&slDist>0?slDist/p.atr:NaN}
+  }
+  function tradeR(t){
+   if(t.res==='tp')return t.rr;if(t.res==='sl')return -1;if(t.res==='be')return 0;
+   if(t.res==='man'&&t.exit>0&&t.slDist>0)return (t.dir==='sell'?-1:1)*(t.exit-t.entry)/t.slDist;return null
+  }
+  function stats(log){
+   const done=log.map(t=>({t,R:tradeR(t)})).filter(x=>x.R!==null);
+   const n=done.length,w=done.filter(x=>x.R>0).length,sumR=done.reduce((s,x)=>s+x.R,0);
+   const gp=done.filter(x=>x.R>0).reduce((s,x)=>s+x.R*x.t.risk,0),gl=-done.filter(x=>x.R<0).reduce((s,x)=>s+x.R*x.t.risk,0);
+   return{n,open:log.length-n,win:n?w/n*100:NaN,avgRR:log.length?log.reduce((s,t)=>s+t.rr,0)/log.length:NaN,expR:n?sumR/n:NaN,net:gp-gl,pf:gl>0?gp/gl:NaN}
+  }
+  function atrWilder(rows,n){
+   if(rows.length<n+1)return null;
+   const tr=[];for(let i=1;i<rows.length;i++){const[h,l]=rows[i],pc=rows[i-1][2];tr.push(Math.max(h-l,Math.abs(h-pc),Math.abs(l-pc)))}
+   let a=tr.slice(0,n).reduce((s,x)=>s+x,0)/n;for(let i=n;i<tr.length;i++)a=(a*(n-1)+tr[i])/n;return a
+  }
+  function parseRows(txt){
+   const out=[];for(const ln of txt.split(/\r?\n/)){const v=(ln.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);if(v.length===3)out.push(v);else if(v.length>=4)out.push(v.slice(1,4))}return out
+  }
+  const SYM={
+   XAUUSD:{t:L.gold,cs:100,cv:'usd',pt:0.01,dec:2,price:4200,atr:6.5},
+   EURUSD:{t:'EURUSD',cs:100000,cv:'usd',pt:0.00001,dec:5,price:1.165,atr:0.0012},
+   GBPUSD:{t:'GBPUSD',cs:100000,cv:'usd',pt:0.00001,dec:5,price:1.335,atr:0.0016},
+   USDJPY:{t:'USDJPY',cs:100000,cv:'inv',pt:0.001,dec:3,price:155.2,atr:0.22},
+   BTCUSD:{t:'Bitcoin (BTCUSD)',cs:1,cv:'usd',pt:0.01,dec:2,price:95000,atr:850},
+   US30:{t:'Dow Jones (US30)',cs:1,cv:'usd',pt:0.1,dec:1,price:47500,atr:95},
+   CUSTOM:{t:L.custom,cs:1,cv:'usd',pt:0.0001,dec:4,price:100,atr:1}
+  };
+  const DEF={sym:'XAUUSD',bal:10000,risk:1,mult:1.5,rr:2,dir:'buy',step:0.01,minL:0.01,maxL:100,rate:1,per:14,slPx:null,tpPx:null};
+  const ID={sym:'acSym',bal:'acBal',price:'acPrice',risk:'acRisk',atr:'acAtr',mult:'acMult',rr:'acRr',cs:'acCs',pt:'acPt',rate:'acRate',step:'acStep',minL:'acMinL',maxL:'acMaxL',per:'acPer',slPx:'acSlPx',cv:'acCv',ohlc:'acOhlc'};
+  const KEY_OF=Object.fromEntries(Object.entries(ID).map(([k,v])=>[v,k]));
+  const $=id=>document.getElementById(id);
+  const KEY='pumm.atrlot.v1',LKEY='pumm.atrlot.log.v1';
+  let st,log=[];
+  function sample(){let s=7,c=4200,o=[];const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<30;i++){const op=c,mv=(r()-.5)*9,cl=op+mv,h=Math.max(op,cl)+r()*3.5,l=Math.min(op,cl)-r()*3.5;o.push([op,h,l,cl].map(x=>x.toFixed(2)).join(' '));c=cl}return o.join('\n')}
+  function fresh(sym){const s=SYM[sym];return{...DEF,sym,cs:s.cs,pt:s.pt,cv:s.cv,price:s.price,atr:s.atr,ohlc:sym==='XAUUSD'?sample():''}}
+  try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  try{log=JSON.parse(localStorage.getItem(LKEY))||[]}catch(e){log=[]}
+  if(!Array.isArray(log))log=[];
+  if(!st||typeof st!=='object'||!SYM[st.sym])st=fresh('XAUUSD');
+  if(!(st.pt>0))st.pt=SYM[st.sym].pt;
+  st.tpPx=null;
+  $('acSym').innerHTML=Object.entries(SYM).map(([k,v])=>`<option value="${k}">${v.t}</option>`).join('');
+  const NUM=['bal','price','risk','atr','mult','rr','cs','pt','rate','step','minL','maxL','per'],OPT=['slPx'];
+  function fill(){for(const k of NUM)$(ID[k]).value=st[k];for(const k of OPT)$(ID[k]).value=st[k]>0?st[k]:'';$('acSym').value=st.sym;$('acCv').value=st.cv;$('acRiskR').value=st.risk;$('acMultR').value=st.mult;$('acOhlc').value=st.ohlc||'';setDir(st.dir)}
+  function setDir(d){st.dir=d;$('acBuy').setAttribute('aria-pressed',d==='buy');$('acSell').setAttribute('aria-pressed',d==='sell')}
+  const usd=v=>Number.isFinite(v)?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(v):'–';
+  const num=(v,d)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+  const stepDec=()=>Math.max(0,Math.min(4,(String(st.step).split('.')[1]||'').length));
+  const pts=v=>st.pt>0?Math.round(v/st.pt):NaN;
+  const dist=v=>`${num(pts(v),0)} point`;
+  let lastLot=null;
+  function render(){
+   const s=SYM[st.sym],r=calc(st),D=stepDec(),pd=s.dec,buy=st.dir==='buy';
+   $('acRateF').style.display=st.cv==='rate'?'':'none';
+   $('acAtrBlk').classList.toggle('off',r.manualSL);
+   $('acRr').disabled=r.manualTP;if(r.manualTP)$('acRr').value=Number.isFinite(r.rr)?+r.rr.toFixed(2):'';
+   const lotTxt=num(r.lot,D);
+   $('acLot').innerHTML=`${lotTxt}<small>lot</small>`;
+   if(lastLot!==null&&lastLot!==lotTxt){$('acLot').classList.add('tick');setTimeout(()=>$('acLot').classList.remove('tick'),150)}lastLot=lotTxt;
+   $('acSlabTxt').innerHTML=L.slab(usd(r.actual),num(r.actualPct,2),num(st.risk,2),usd(r.riskAmt));
+   $('acSlabWarn').textContent=r.badSL?L.badSL(buy):r.badTP?L.badTP(buy):
+    !(r.slDist>0&&st.cs>0&&st.bal>0)?L.incomplete:
+    r.tooSmall?L.tooSmall(num(r.raw,4),st.minL,usd(r.minRisk)):
+    r.capped?L.capped(st.maxL):'';
+   const rrOk=r.rr>0?r.rr:0,K=L.kpi;
+   const KP=[[K[0],dist(r.slDist),'r'],[K[1],dist(r.slDist*rrOk),'g'],[K[2],num(r.sl,pd)],[K[3],num(r.tp,pd)],[K[4],usd(r.actual),'r'],[K[5],usd(r.reward),'g'],[K[6],rrOk?`1 : ${num(rrOk,2)}`:'–'],[K[7],Number.isFinite(r.atrX)?`${num(r.atrX,2)} × ATR`:'–']];
+   $('acKpis').innerHTML=KP.map(([a,b,c])=>`<div class="ac-kpi ${c||''}"><span>${a}</span><b>${b}</b></div>`).join('');
+   const ls=100/(1+rrOk);
+   const red=`<div style="width:${ls}%;background:var(--ac-red)">SL ${dist(r.slDist)}</div>`,grn=`<div style="width:${100-ls}%;background:var(--ac-grn)">TP ${dist(r.slDist*rrOk)}</div>`;
+   $('acBar').innerHTML=buy?red+grn:grn+red;
+   const Lf=buy?['SL',r.sl]:['TP',r.tp],Rt=buy?['TP',r.tp]:['SL',r.sl];
+   $('acEnds').innerHTML=`<span>${Lf[0]} <b>${num(Lf[1],pd)}</b></span><span>${L.entry} ${buy?'Buy':'Sell'} <b>${num(st.price,pd)}</b></span><span>${Rt[0]} <b>${num(Rt[1],pd)}</b></span>`;
+   $('acMapH').textContent=`${L.plan} ${s.t} · RR 1:${num(rrOk,2)}`;
+   const r2=calc({...st,slPx:null,atr:r.slDist*2,mult:1});
+   $('acChH').textContent=!(r.slDist>0)?L.chDef:r.manualSL?L.chMan(dist(r.slDist*2),num(r2.lot,D)):L.chAtr(num(st.atr*2,pd),num(r2.lot,D));
+   const conv=st.cv==='usd'?'1':st.cv==='inv'?`1 ÷ ${num(st.price,pd)}`:String(st.rate);
+   $('acWork').innerHTML=[
+    `${L.wRisk} = ${usd(st.bal)} × ${num(st.risk,2)}% = <b>${usd(r.riskAmt)}</b>`,
+    r.manualSL?`${L.wSl} = |${num(st.price,pd)} − ${num(st.slPx,pd)}| = ${num(r.slDist,pd)} ÷ ${st.pt} = <b>${dist(r.slDist)}</b>${Number.isFinite(r.atrX)?' '+L.wAtrX(num(r.atrX,2),num(st.atr,pd)):''}`
+     :`${L.wSl} = ATR ${num(st.atr,pd)} × ${num(st.mult,2)} = ${num(r.slDist,pd)} ÷ ${st.pt} = <b>${dist(r.slDist)}</b>`,
+    r.manualTP?`${L.wRr} = ${dist(r.slDist*rrOk)} ÷ ${dist(r.slDist)} = <b>1 : ${num(rrOk,2)}</b>`:`${L.wTp} = SL × ${num(rrOk,2)} = <b>${dist(r.slDist*rrOk)}</b>`,
+    `${L.wPer} = ${num(r.slDist,pd)} × ${num(st.cs,0)} × ${conv} = <b>${usd(r.perLot)}</b>`,
+    `Lot = ${usd(r.riskAmt)} ÷ ${usd(r.perLot)} = ${num(r.raw,4)} → ${L.wRound(st.step)} = <b>${lotTxt} lot</b>`
+   ].map(x=>`<li>${x}</li>`).join('');
+   draw();
+   try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+  }
+  const svg=$('acCh');
+  function draw(){
+   const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+   const c=calc(st);
+   if(!(c.perLot>0)){svg.innerHTML='';return}
+   const d0=c.slDist,man=c.manualSL,m={l:52,r:18,t:22,b:34},x0=d0*.4,x1=d0*2.6,N=120,D=stepDec(),pd=SYM[st.sym].dec;
+   const at=d=>calc({...st,slPx:null,atr:d,mult:1});
+   const P=[];for(let i=0;i<=N;i++){const a=x0+(x1-x0)*i/N,q=at(a);P.push([a,q.raw,q.lot])}
+   const yMax=Math.max(...P.map(p=>p[1]))*1.08||1;
+   const X=a=>m.l+(a-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-v/yMax*(H-m.t-m.b);
+   const nice=v=>{const e=10**Math.floor(Math.log10(v)),f=v/e;return(f<1.5?1:f<3?2:f<7?5:10)*e};
+   const yt=nice(yMax/4);let g='';
+   for(let v=0;v<=yMax;v+=yt)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(180,140,255,.22)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${num(v,v<1?2:v<10?1:0)}</text>`;
+   const xs=W<520?[1,2]:[.5,1,1.5,2,2.5];
+   for(const k of xs)g+=`<text x="${X(d0*k)}" y="${H-12}" text-anchor="middle">${man?(W<520?'SL×'+k:num(pts(d0*k),0)):(W<520?'ATR×'+k:num(st.atr*k,pd>2?pd:1))}</text>`;
+   const area=`M${X(x0)},${Y(0)} `+P.map(p=>`L${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')+` L${X(x1)},${Y(0)}Z`;
+   const step=P.map((p,i)=>`${i?'L':'M'}${X(p[0]).toFixed(1)},${Y(p[2]).toFixed(1)}`).join(' ');
+   const cx=X(d0),cy=Y(c.lot);
+   const lab=L.now(num(c.lot,D)),ax=cx+10+lab.length*7.5>W-m.r?'end':'start',dx=ax==='end'?-10:10;
+   svg.innerHTML=`${g}<path d="${area}" fill="rgba(232,190,98,.22)"/><path d="${step}" fill="none" stroke="#F3D27E" stroke-width="2.5"/>
+   <line x1="${cx}" x2="${cx}" y1="${m.t}" y2="${Y(0)}" stroke="#B48CFF" stroke-dasharray="3 4"/><circle cx="${cx}" cy="${cy}" r="7" fill="#E8BE62" stroke="#FFF4DD" stroke-width="2.5"/>
+   <text x="${cx+dx}" y="${Math.max(m.t+12,cy-12)}" text-anchor="${ax}" style="fill:#FFF4DD;font-weight:600">${lab}</text>
+   <text x="${W-m.r}" y="${m.t-6}" text-anchor="end">${L.axis(man)}</text>`;
+  }
+  if('ResizeObserver' in window)new ResizeObserver(draw).observe($('acFig'));
+  function atrBox(){const n=Math.max(1,Math.round(st.per)||14),rows=parseRows(st.ohlc||''),a=atrWilder(rows,n);$('acAtrOut').textContent=a==null?L.need(n+1,rows.length):num(a,SYM[st.sym].dec);return a}
+  $('acForm').addEventListener('input',e=>{
+   const id=e.target.id,k=KEY_OF[id];
+   if(id==='acRiskR'){st.risk=+e.target.value;$('acRisk').value=st.risk}
+   else if(id==='acMultR'){st.mult=+e.target.value;$('acMult').value=st.mult}
+   else if(OPT.includes(k)){const v=parseFloat(e.target.value);st[k]=v>0?v:null}
+   else if(NUM.includes(k)){st[k]=parseFloat(e.target.value);if(!Number.isFinite(st[k]))st[k]=0;if(k==='risk')$('acRiskR').value=st.risk;if(k==='mult')$('acMultR').value=st.mult}
+   else if(k==='cv')st.cv=e.target.value;
+   else if(k==='ohlc')st.ohlc=e.target.value;
+   else return;
+   if(k==='ohlc'||k==='per')atrBox();
+   render();
+  });
+  $('acForm').addEventListener('submit',e=>e.preventDefault());
+  $('acSym').addEventListener('change',e=>{const k=e.target.value,s=SYM[k];Object.assign(st,{sym:k,cs:s.cs,pt:s.pt,cv:s.cv,price:s.price,atr:s.atr,slPx:null,tpPx:null});fill();atrBox();render()});
+  $('acBuy').onclick=()=>{setDir('buy');render()};$('acSell').onclick=()=>{setDir('sell');render()};
+  $('acClrPx').onclick=()=>{st.slPx=null;fill();render();msg(L.backAtr)};
+  $('acUseAtr').onclick=()=>{const a=atrBox();if(a){st.atr=+a.toFixed(SYM[st.sym].dec);$('acAtr').value=st.atr;render();msg(L.atrSet)}};
+  $('acReset').onclick=()=>{st=fresh(st.sym);fill();atrBox();render();msg(L.resetDone)};
+  function msg(t,el='acToast'){$(el).textContent=t;clearTimeout(msg[el]);msg[el]=setTimeout(()=>$(el).textContent='',2500)}
+  async function clip(t,el){try{await navigator.clipboard.writeText(t);msg(L.copied,el)}catch(e){msg(L.copyFail,el)}}
+  $('acCopy').onclick=()=>{
+   const s=SYM[st.sym],r=calc(st),pd=s.dec;
+   clip(`${s.t} ${st.dir==='buy'?'Buy':'Sell'} @ ${num(st.price,pd)}\nLot: ${num(r.lot,stepDec())}\nSL: ${num(r.sl,pd)} (${dist(r.slDist)}${Number.isFinite(r.atrX)?`, ${num(r.atrX,2)}×ATR`:''})\nTP: ${num(r.tp,pd)} (${dist(r.slDist*(r.rr>0?r.rr:0))})\nRR 1:${num(r.rr,2)}\n${L.sum(usd(r.actual),num(r.actualPct,2),usd(st.bal))}`,'acToast');
+  };
+  const now=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`};
+  function saveLog(){try{localStorage.setItem(LKEY,JSON.stringify(log))}catch(e){}}
+  $('acAddLog').onclick=()=>{
+   const r=calc(st);
+   if(!(r.lot>0)||r.badSL||r.badTP){msg(L.cantLog);return}
+   log.unshift({id:Date.now(),at:now(),sym:st.sym,dir:st.dir,entry:st.price,sl:r.sl,tp:r.tp,slDist:r.slDist,lot:r.lot,risk:r.actual,rr:r.rr,atrX:Number.isFinite(r.atrX)?r.atrX:null,dec:SYM[st.sym].dec,res:'open',exit:null});
+   saveLog();renderLog();msg(L.logged);
+  };
+  function renderLog(){
+   const S=stats(log),T=L.st;
+   $('acLogCnt').textContent=log.length?L.cnt(log.length,Number.isFinite(S.win)?num(S.win,1)+'%':'–'):L.none;
+   $('acLogKp').innerHTML=[[T[0],`${S.n}${S.open?L.openN(S.open):''}`],[T[1],Number.isFinite(S.win)?num(S.win,1)+'%':'–'],[T[2],Number.isFinite(S.avgRR)?'1 : '+num(S.avgRR,2):'–'],[T[3],Number.isFinite(S.expR)?(S.expR>0?'+':'')+num(S.expR,2)+' R':'–',S.expR>0?'g':S.expR<0?'r':''],[T[4],S.n?usd(S.net):'–',S.net>0?'g':S.net<0?'r':''],[T[5],Number.isFinite(S.pf)?num(S.pf,2):'–']]
+    .map(([a,b,c])=>`<div class="ac-kpi ${c||''}"><span>${a}</span><b>${b}</b></div>`).join('');
+   $('acLogEmpty').hidden=log.length>0;$('acLogWrap').hidden=!log.length;
+   $('acLogBody').innerHTML=log.map(t=>{const R=tradeR(t),d=t.dec??2,lab=SYM[t.sym]?SYM[t.sym].t:'';
+    return `<tr data-id="${Number(t.id)}"><td>${String(t.at).replace(/[<>&"]/g,'')}</td><td>${lab}</td><td>${t.dir==='buy'?'Buy':'Sell'}</td><td>${num(t.entry,d)}</td><td>${num(t.sl,d)}</td><td>${num(t.tp,d)}</td><td>${num(t.lot,2)}</td><td>${usd(t.risk)}</td><td>1:${num(t.rr,2)}</td><td>${t.atrX!=null?num(t.atrX,2)+'×':'–'}</td>
+    <td><select class="rsel" aria-label="${L.resAria}">${Object.entries(L.RES).map(([k,v])=>`<option value="${k}"${t.res===k?' selected':''}>${v}</option>`).join('')}</select>${t.res==='man'?`<input class="exit" type="number" step="any" inputmode="decimal" placeholder="${L.exitPh}" aria-label="${L.exitPh}" value="${t.exit>0?Number(t.exit):''}">`:''}</td>
+    <td class="${R>0?'up':R<0?'dn':''}">${R===null?'–':(R>0?'+':'')+num(R,2)+' R'}</td><td class="${R>0?'up':R<0?'dn':''}">${R===null?'–':usd(R*t.risk)}</td><td><button type="button" class="ac-del" aria-label="${L.delAria}">${L.del}</button></td></tr>`}).join('');
+  }
+  $('acLogBody').addEventListener('change',e=>{const tr=e.target.closest('tr'),t=log.find(x=>String(x.id)===tr.dataset.id);if(!t)return;
+   if(e.target.classList.contains('rsel'))t.res=e.target.value;if(e.target.classList.contains('exit')){const v=parseFloat(e.target.value);t.exit=v>0?v:null}saveLog();renderLog()});
+  let lastDel=null;
+  $('acLogBody').addEventListener('click',e=>{if(!e.target.classList.contains('ac-del'))return;const id=e.target.closest('tr').dataset.id,i=log.findIndex(x=>String(x.id)===id);if(i<0)return;lastDel={t:log[i],i};log.splice(i,1);saveLog();renderLog();$('acUndo').hidden=false;msg(L.deleted,'acLtoast')});
+  $('acUndo').onclick=()=>{if(lastDel){log.splice(lastDel.i,0,lastDel.t);lastDel=null;saveLog();renderLog()}$('acUndo').hidden=true};
+  $('acCsv').onclick=()=>{
+   clip([L.csvH,...log.map(t=>{const R=tradeR(t);return [t.at,t.sym,t.dir,t.entry,(+t.sl).toFixed(t.dec??2),(+t.tp).toFixed(t.dec??2),t.lot.toFixed(2),t.risk.toFixed(2),t.rr.toFixed(2),t.atrX!=null?t.atrX.toFixed(2):'',L.RES[t.res],t.exit??'',R===null?'':R.toFixed(2),R===null?'':(R*t.risk).toFixed(2)].join(',')})].join('\n'),'acLtoast')};
+  let armed=0;
+  $('acClrLog').onclick=()=>{if(!log.length)return;if(Date.now()-armed<4000){log=[];saveLog();renderLog();armed=0;$('acClrLog').textContent=L.clr;msg(L.cleared,'acLtoast')}else{armed=Date.now();$('acClrLog').textContent=L.clrAsk;setTimeout(()=>{$('acClrLog').textContent=L.clr},4000)}};
+  fill();atrBox();render();renderLog();
+  })();
+  </script>
 
     <section class="soft" id="about" data-page="2"><div class="wrap story"><img src="assets/about-pu-teaching.jpg" width="1024" height="1536" style="object-position:50% 75%" loading="lazy" alt="Pu Pae of PU MoneyMind teaching a class"><div><span class="eyebrow" style="color:#7058a9">About PU MoneyMind</span><p class="quote">“I want every trade to begin with a plan—not the fear of missing out—because protecting our capital matters more than rushing into the market.”</p><div class="beliefs"><div class="belief"><b>Tell the truth, without selling dreams</b> There are no shortcuts, and no one can guarantee profit</div><div class="belief"><b>Capital comes first</b> Survive in the market before thinking about returns</div><div class="belief"><b>Decide from data</b> Use plans, records and statistics more than emotion</div></div></div></div></section>
 
@@ -784,44 +1143,7 @@
     document.querySelectorAll('.track').forEach(a=>a.addEventListener('click',()=>{const detail={cta:a.dataset.cta||'unknown',page:location.pathname};window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'line_cta_click',...detail});window.dispatchEvent(new CustomEvent('pumm:cta',{detail}))}));
     const experienceSlider=document.getElementById('experienceSlider');
     document.querySelectorAll('[data-experience-dir]').forEach(button=>button.addEventListener('click',()=>{experienceSlider.scrollBy({left:Number(button.dataset.experienceDir)*experienceSlider.clientWidth*.82,behavior:'smooth'})}));
-    const riskCalculator=document.getElementById('riskCalculator');
-    function calculateRisk(){
-      const data=new FormData(riskCalculator);
-      const capital=Number(data.get('capital'));
-      const riskPercent=Number(data.get('riskPercent'));
-      const enteredDistance=Number(data.get('stopDistance'));
-      const stopUnit=String(data.get('stopUnit'));
-      const contractSize=100,minLot=0.01,lotStep=0.01;
-      const amountEl=document.getElementById('riskAmount'),distanceEl=document.getElementById('riskDistance'),lotEl=document.getElementById('riskLot'),levelEl=document.getElementById('riskLevel'),percentEl=document.getElementById('riskPercentResult'),guideEl=document.getElementById('riskGuide');
-      if(![capital,riskPercent,enteredDistance].every(value=>Number.isFinite(value)&&value>0)){
-        amountEl.textContent='—';distanceEl.textContent='—';lotEl.textContent='—';levelEl.textContent='Enter values to begin';percentEl.textContent='—';guideEl.textContent='Complete all fields to receive an automatic estimate.';return;
-      }
-      const priceDistance=stopUnit==='points'?enteredDistance/100:enteredDistance;
-      const riskAmount=capital*(riskPercent/100);
-      const rawLot=riskAmount/(priceDistance*contractSize);
-      const lot=Math.floor((rawLot+Number.EPSILON)/lotStep)*lotStep;
-      const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(value);
-      amountEl.textContent=money(riskAmount);
-      distanceEl.textContent=stopUnit==='points'?`${enteredDistance.toLocaleString('en-US')} points (${priceDistance.toFixed(2)})`:`${priceDistance.toFixed(2)}`;
-      percentEl.textContent=`${riskPercent.toFixed(1)}%`;
-      lotEl.textContent=lot>=minLot?`${lot.toFixed(2)} LOT`:'0.00 LOT';
-      let level='Very cautious',tone='Risk per trade is relatively low, but consecutive losses and drawdown are still possible.';
-      if(riskPercent>0.5&&riskPercent<=1){level='Cautious';tone='Risk per trade is within a cautious range, but every trade still requires a stop loss and consistent execution.'}
-      if(riskPercent>1&&riskPercent<=2){level='Moderate';tone='Risk per trade is increasing. Review the potential drawdown from consecutive losses before live use.'}
-      if(riskPercent>2&&riskPercent<=3){level='High';tone='Risk per trade is high. A short losing sequence could materially affect your capital.'}
-      if(riskPercent>3){level='Very high';tone='Risk per trade is very high. Consider reducing the percentage and reviewing the plan before opening a position.'}
-      levelEl.textContent=`Risk level: ${level}`;
-      levelEl.dataset.riskTone=riskPercent>2?'high':riskPercent>1?'moderate':'low';
-      const tenLosses=capital*(1-Math.pow(1-riskPercent/100,10));
-      const minLotLoss=priceDistance*contractSize*minLot;
-      const actualRisk=lot>=minLot?priceDistance*contractSize*lot:0;
-      const sizeNote=lot<minLot?`The result is below 0.01 lot, a common broker minimum. At 0.01 lot, estimated risk would be ${money(minLotLoss)}, above your ${money(riskAmount)} limit. Reduce risk, adjust the stop loss or skip this trade.`:`At ${lot.toFixed(2)} lot, formula-based risk is approximately ${money(actualRisk)}, within your ${money(riskAmount)} limit.`;
-      guideEl.textContent=`${tone} ${sizeNote} Ten consecutive losses at ${riskPercent}% of the remaining balance could reduce capital by approximately ${money(tenLosses)} (${(tenLosses/capital*100).toFixed(1)}%), before trading costs.`;
-    }
-    riskCalculator.addEventListener('submit',event=>{event.preventDefault();calculateRisk()});
-    riskCalculator.addEventListener('input',calculateRisk);
-    riskCalculator.addEventListener('change',calculateRisk);
-    calculateRisk();
+    const riskCalculator=document.getElementById('acForm');
     (()=>{
       let helpTimer=0,helpScheduled=false,helpShown=false,helpAudio=null;
       const popup=document.createElement('aside');
