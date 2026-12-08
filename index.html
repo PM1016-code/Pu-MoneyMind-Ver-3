@@ -844,11 +844,11 @@
 </div>
 </div>
 <div class="ac-band"><details><summary>สถิติการเทรด <span id="acLogCnt" class="ac-hint"></span></summary>
- <p class="ac-hint" style="margin:10px 0 0">กด "บันทึกไม้นี้ลงสถิติ" ทุกครั้งที่เข้าเทรด แล้วกลับมาเลือกผลเมื่อปิดไม้ ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น กด "คัดลอกเป็น CSV" ไปวางใน Google Sheets/Excel เพื่อเก็บสำรอง</p>
+ <p class="ac-hint" style="margin:10px 0 0">กด "บันทึกไม้นี้ลงสถิติ" ทุกครั้งที่เข้าเทรด แล้วกลับมาเลือกผลเมื่อปิดไม้ ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น กด "คัดลอกเป็น CSV" ไปวางใน Google Sheets/Excel เพื่อเก็บสำรอง หรือกด "Export Report" เพื่อเปิดรายงานสรุป แล้วพิมพ์หรือบันทึกเป็น PDF ได้</p>
  <div class="ac-kpis ac-k6" id="acLogKp"></div>
  <p id="acLogEmpty" class="ac-empty">ยังไม่มีไม้ที่บันทึก</p>
  <div id="acLogWrap"><div class="ac-scroll"><table><thead><tr><th>วันเวลา</th><th>สินค้า</th><th>ฝั่ง</th><th>เข้า</th><th>SL</th><th>TP</th><th>Lot</th><th>เสี่ยง</th><th>RR</th><th>SL/ATR</th><th>ผล</th><th>R</th><th>กำไร/ขาดทุน</th><th></th></tr></thead><tbody id="acLogBody"></tbody></table></div></div>
- <div class="ac-btns" style="margin-top:12px"><button class="ac-btn" type="button" id="acCsv">คัดลอกเป็น CSV</button><button class="ac-btn" type="button" id="acUndo" hidden>เอาไม้ที่ลบคืน</button><button class="ac-btn" type="button" id="acClrLog">ล้างสถิติทั้งหมด</button></div>
+ <div class="ac-btns" style="margin-top:12px"><button class="ac-btn pri" type="button" id="acRep">Export Report</button><button class="ac-btn" type="button" id="acCsv">คัดลอกเป็น CSV</button><button class="ac-btn" type="button" id="acUndo" hidden>เอาไม้ที่ลบคืน</button><button class="ac-btn" type="button" id="acClrLog">ล้างสถิติทั้งหมด</button></div>
  <div class="ac-toast" id="acLtoast" role="status"></div>
 </details></div>
 <div class="ac-band"><details><summary>ทำไมใช้ ATR · สูตร · ข้อควรรู้</summary><div class="ac-notes">
@@ -886,7 +886,12 @@
    st:['Closed trades','Win rate','Average planned RR','Average result per trade','Total P/L','Profit factor'],openN:n=>` (+${n} open)`,
    resAria:'Trade result',exitPh:'Exit price',del:'Delete',delAria:'Delete this trade',
    csvH:'Date/time,Instrument,Side,Entry,SL,TP,Lot,Risk USD,RR,SL/ATR,Result,Exit price,R,P/L USD',
-   clrAsk:'Click again to confirm',clr:'Clear all trades'
+   clrAsk:'Click again to confirm',clr:'Clear all trades',
+   rep:{empty:'No trades to export yet',opened:'Report opened in a new tab',saved:'Report downloaded',title:'Trade Report',sub:'Summary of your trade log from the ATR Lot Size Calculator',gen:'Generated',period:'Period',sum:'Overview',
+    open:'Open trades',wl:'Wins / Losses / Breakeven',sumR:'Total R',dd:'Max drawdown',best:'Best trade',worst:'Worst trade',curve:'Equity curve (cumulative P/L of closed trades)',
+    noCurve:'No closed trades yet. Set a result for each trade to see the curve.',bySym:'By instrument',sh:['Instrument','Trades','Closed','Win rate','P/L'],all:'All trades',print:'Print / Save as PDF',
+    h:['Date/time','Instrument','Side','Entry','SL','TP','Lot','Risk','RR','Result','R','P/L'],
+    note:'This report is built only from the trades you logged in this browser. It is for reviewing your own trading. Past results do not guarantee future results, and trading always carries risk.'}
   }:{
    gold:'ทองคำ (XAUUSD)',custom:'กำหนดเอง',
    slab:(a,p,s,r)=>`ถ้าโดน SL ขาดทุน <b>${a}</b> = <b>${p}%</b> ของทุน (ตั้งไว้ ${s}% = ${r})`,
@@ -911,7 +916,12 @@
    st:['ไม้ที่ปิดแล้ว','Win rate','RR เฉลี่ยที่วาง','ได้เฉลี่ยต่อไม้','กำไร/ขาดทุนรวม','Profit factor'],openN:n=>` (+${n} เปิดอยู่)`,
    resAria:'ผลของไม้',exitPh:'ราคาที่ปิด',del:'ลบ',delAria:'ลบไม้นี้',
    csvH:'วันเวลา,สินค้า,ฝั่ง,ราคาเข้า,SL,TP,Lot,เสี่ยง USD,RR,SL/ATR,ผล,ราคาปิด,R,กำไร USD',
-   clrAsk:'กดอีกครั้งเพื่อยืนยันการล้าง',clr:'ล้างสถิติทั้งหมด'
+   clrAsk:'กดอีกครั้งเพื่อยืนยันการล้าง',clr:'ล้างสถิติทั้งหมด',
+   rep:{empty:'ยังไม่มีไม้ที่บันทึกไว้ให้ Export',opened:'เปิดรายงานในแท็บใหม่แล้ว',saved:'ดาวน์โหลดรายงานแล้ว',title:'รายงานสถิติการเทรด',sub:'สรุปจากสถิติที่บันทึกใน ATR Lot Size Calculator',gen:'สร้างเมื่อ',period:'ช่วงเวลา',sum:'ภาพรวม',
+    open:'ไม้ที่ยังเปิดอยู่',wl:'ชนะ / แพ้ / เสมอตัว',sumR:'R รวม',dd:'Drawdown สูงสุด',best:'ไม้ที่ดีที่สุด',worst:'ไม้ที่แย่ที่สุด',curve:'กราฟกำไร/ขาดทุนสะสม (เฉพาะไม้ที่ปิดแล้ว)',
+    noCurve:'ยังไม่มีไม้ที่ปิดแล้ว เลือกผลของแต่ละไม้ก่อน แล้วกราฟจะขึ้นให้',bySym:'แยกตามสินค้า',sh:['สินค้า','จำนวนไม้','ปิดแล้ว','Win rate','กำไร/ขาดทุน'],all:'รายการเทรดทั้งหมด',print:'พิมพ์ / บันทึกเป็น PDF',
+    h:['วันเวลา','สินค้า','ฝั่ง','ราคาเข้า','SL','TP','Lot','เสี่ยง','RR','ผล','R','กำไร/ขาดทุน'],
+    note:'รายงานนี้สร้างจากข้อมูลที่คุณบันทึกเองในเบราว์เซอร์นี้เท่านั้น ใช้เพื่อทบทวนการเทรดของตัวเอง ผลในอดีตไม่ได้รับประกันผลในอนาคต และการเทรดมีความเสี่ยงเสมอ'}
   };
   function calc(p){
    const sgn=p.dir==='sell'?-1:1;
@@ -1098,6 +1108,60 @@
   $('acUndo').onclick=()=>{if(lastDel){log.splice(lastDel.i,0,lastDel.t);lastDel=null;saveLog();renderLog()}$('acUndo').hidden=true};
   $('acCsv').onclick=()=>{
    clip([L.csvH,...log.map(t=>{const R=tradeR(t);return [t.at,t.sym,t.dir,t.entry,(+t.sl).toFixed(t.dec??2),(+t.tp).toFixed(t.dec??2),t.lot.toFixed(2),t.risk.toFixed(2),t.rr.toFixed(2),t.atrX!=null?t.atrX.toFixed(2):'',L.RES[t.res],t.exit??'',R===null?'':R.toFixed(2),R===null?'':(R*t.risk).toFixed(2)].join(',')})].join('\n'),'acLtoast')};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('acRep').onclick=()=>{
+   if(!log.length){msg(L.rep.empty,'acLtoast');return}
+   const P=L.rep,S=stats(log),T=L.st,cls=v=>v>0?'g':v<0?'r':'';
+   const rows=log.slice().reverse().map(t=>({t,R:tradeR(t)})),done=rows.filter(x=>x.R!==null);
+   let eq=0,peak=0,dd=0;const pts=[0];
+   done.forEach(x=>{eq+=x.R*x.t.risk;pts.push(eq);peak=Math.max(peak,eq);dd=Math.max(dd,peak-eq)});
+   const w=done.filter(x=>x.R>0).length,l=done.filter(x=>x.R<0).length,be=done.length-w-l,sumR=done.reduce((s,x)=>s+x.R,0);
+   const pl=done.map(x=>x.R*x.t.risk),best=pl.length?Math.max(...pl):NaN,worst=pl.length?Math.min(...pl):NaN;
+   const kp=[[T[0],String(S.n)],[P.open,String(S.open)],[P.wl,`${w} / ${l} / ${be}`],[T[1],Number.isFinite(S.win)?num(S.win,1)+'%':'–'],
+    [T[2],Number.isFinite(S.avgRR)?'1 : '+num(S.avgRR,2):'–'],[T[3],Number.isFinite(S.expR)?(S.expR>0?'+':'')+num(S.expR,2)+' R':'–',cls(S.expR)],
+    [P.sumR,done.length?(sumR>0?'+':'')+num(sumR,2)+' R':'–',cls(sumR)],[T[4],S.n?usd(S.net):'–',cls(S.net)],[T[5],Number.isFinite(S.pf)?num(S.pf,2):'–'],
+    [P.dd,done.length?usd(dd):'–',dd>0?'r':''],[P.best,usd(best),cls(best)],[P.worst,usd(worst),cls(worst)]]
+    .map(([a,b,c])=>`<div class="k ${c||''}"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('');
+   let curve=`<p class="mut">${esc(P.noCurve)}</p>`;
+   if(done.length){
+    const W=900,H=260,px=56,py=20,lo=Math.min(0,...pts),hi=Math.max(0,...pts),sp=hi-lo||1;
+    const X=i=>px+(W-px-12)*(pts.length>1?i/(pts.length-1):0),Y=v=>py+(H-2*py)*(1-(v-lo)/sp);
+    const line=pts.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+    curve=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(P.curve)}"><line x1="${px}" x2="${W-12}" y1="${Y(0)}" y2="${Y(0)}" class="z"/>
+     <text x="${px-8}" y="${Y(hi)+4}" text-anchor="end">${esc(usd(hi))}</text><text x="${px-8}" y="${Y(lo)+4}" text-anchor="end">${esc(usd(lo))}</text>
+     <polyline points="${px},${Y(0)} ${line} ${X(pts.length-1)},${Y(0)}" class="a"/><polyline points="${line}" class="l"/>
+     ${pts.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5"/>`).join('')}</svg>`;
+   }
+   const g={};rows.forEach(x=>{const k=x.t.sym,o=g[k]||(g[k]={n:0,c:0,w:0,pl:0});o.n++;if(x.R!==null){o.c++;if(x.R>0)o.w++;o.pl+=x.R*x.t.risk}});
+   const bySym=Object.entries(g).map(([k,o])=>`<tr><td>${esc(SYM[k]?SYM[k].t:k)}</td><td>${o.n}</td><td>${o.c}</td><td>${o.c?num(o.w/o.c*100,1)+'%':'–'}</td><td class="${cls(o.pl)}">${o.c?esc(usd(o.pl)):'–'}</td></tr>`).join('');
+   const trs=rows.map(({t,R})=>{const d=t.dec??2;return `<tr><td>${esc(t.at)}</td><td>${esc(SYM[t.sym]?SYM[t.sym].t:t.sym)}</td><td>${t.dir==='buy'?'Buy':'Sell'}</td><td>${num(+t.entry,d)}</td><td>${num(+t.sl,d)}</td><td>${num(+t.tp,d)}</td><td>${num(+t.lot,2)}</td><td>${esc(usd(+t.risk))}</td><td>1:${num(+t.rr,2)}</td><td>${esc(L.RES[t.res]||'')}${t.res==='man'&&t.exit>0?' @ '+num(+t.exit,d):''}</td><td class="${cls(R)}">${R===null?'–':(R>0?'+':'')+num(R,2)+' R'}</td><td class="${cls(R)}">${R===null?'–':esc(usd(R*t.risk))}</td></tr>`}).join('');
+   const today=now(),lang=document.documentElement.lang||'th';
+   const html=`<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(P.title)} · PU MoneyMind · ${today.slice(0,10)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#F6F3EE;color:#1E1A2B;font:400 15px/1.55 'Kanit',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{max-width:1040px;margin:0 auto;padding:28px 20px 40px}.hd{background:linear-gradient(135deg,#1B1230,#2B1C47);color:#FFF4DD;border-radius:18px;padding:24px 26px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-end}
+.hd small{color:#E8BE62;letter-spacing:.12em;text-transform:uppercase;font-weight:600}.hd h1{margin:4px 0 2px;font-size:1.9rem;font-weight:600}.hd p{margin:0;color:#D9CFE8;font-size:.92rem}.meta{text-align:right;font-size:.88rem;color:#D9CFE8}
+.bar{display:flex;gap:10px;justify-content:flex-end;margin:14px 0}button{font:600 1rem 'Kanit',sans-serif;min-height:46px;padding:8px 20px;border-radius:12px;border:0;background:#E8BE62;color:#1B1230;cursor:pointer}
+h2{font-size:1.15rem;margin:26px 0 10px;font-weight:600;border-left:4px solid #E8BE62;padding-left:10px}.ks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.k{background:#fff;border:1px solid #E6DECF;border-radius:12px;padding:10px 12px}.k span{display:block;font-size:.8rem;color:#6B6478}.k b{font-size:1.2rem;font-weight:600}
+.g,.k.g b{color:#16804A}.r,.k.r b{color:#C23A4F}.card{background:#fff;border:1px solid #E6DECF;border-radius:14px;padding:12px}svg{width:100%;height:auto;display:block}
+svg text{font:12px 'Kanit',sans-serif;fill:#6B6478}svg .z{stroke:#B9B0C6;stroke-dasharray:4 4}svg .l{fill:none;stroke:#7A4FD0;stroke-width:2.5;stroke-linejoin:round}svg .a{fill:rgba(122,79,208,.10);stroke:none}svg circle{fill:#E8BE62;stroke:#7A4FD0;stroke-width:1.5}
+.tw{overflow-x:auto;background:#fff;border:1px solid #E6DECF;border-radius:14px}table{border-collapse:collapse;width:100%;font-size:.86rem;white-space:nowrap}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #EFE9DE}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{background:#FBF7EF;font-weight:600;color:#4A4358}tr:last-child td{border-bottom:0}.mut{color:#6B6478;margin:8px 4px}.note{margin-top:24px;font-size:.82rem;color:#6B6478;border-top:1px solid #E6DECF;padding-top:12px}
+@media(max-width:700px){.ks{grid-template-columns:repeat(2,1fr)}.meta{text-align:left}.hd h1{font-size:1.5rem}.bar button{width:100%}}
+@media print{body{background:#fff}.bar{display:none}.pg{padding:0;max-width:none}.k,.card,.tw,tr{break-inside:avoid}.tw{overflow:visible}table{white-space:normal}}</style></head>
+<body><div class="pg"><header class="hd"><div><small>PU MoneyMind</small><h1>${esc(P.title)}</h1><p>${esc(P.sub)}</p></div>
+<div class="meta">${esc(P.gen)}: ${esc(today)}<br>${esc(P.period)}: ${esc(rows[0].t.at)} – ${esc(rows[rows.length-1].t.at)}</div></header>
+<div class="bar"><button type="button" onclick="window.print()">${esc(P.print)}</button></div>
+<h2>${esc(P.sum)}</h2><div class="ks">${kp}</div>
+<h2>${esc(P.curve)}</h2><div class="card">${curve}</div>
+<h2>${esc(P.bySym)}</h2><div class="tw"><table><thead><tr>${P.sh.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${bySym}</tbody></table></div>
+<h2>${esc(P.all)} (${rows.length})</h2><div class="tw"><table><thead><tr>${P.h.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${trs}</tbody></table></div>
+<p class="note">${esc(P.note)}</p><p class="note" style="border:0;padding:0;margin-top:4px">PU MoneyMind · pumoneymind.com</p></div></body></html>`;
+   const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'})),win=window.open(url,'_blank');
+   if(win)msg(P.opened,'acLtoast');else{const a=document.createElement('a');a.href=url;a.download=`PU-MoneyMind-Trade-Report-${today.slice(0,10)}.html`;document.body.appendChild(a);a.click();a.remove();msg(P.saved,'acLtoast')}
+   setTimeout(()=>URL.revokeObjectURL(url),120000);
+  };
   let armed=0;
   $('acClrLog').onclick=()=>{if(!log.length)return;if(Date.now()-armed<4000){log=[];saveLog();renderLog();armed=0;$('acClrLog').textContent=L.clr;msg(L.cleared,'acLtoast')}else{armed=Date.now();$('acClrLog').textContent=L.clrAsk;setTimeout(()=>{$('acClrLog').textContent=L.clr},4000)}};
   fill();atrBox();render();renderLog();
