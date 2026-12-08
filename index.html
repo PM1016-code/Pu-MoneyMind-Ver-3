@@ -254,6 +254,26 @@
     @media(max-width:860px){.ac-main{grid-template-columns:minmax(0,1fr)}.ac-res{order:-1}}
     @media(max-width:600px){.ac-slab{grid-template-columns:minmax(0,1fr);padding:18px}.ac-fig{min-height:240px}.ac-ctl{padding:14px}}
     @media(prefers-reduced-motion:no-preference){.ac-big{transition:transform .15s}.ac-big.tick{transform:scale(1.03)}}
+    /* ATR access-code lock (client-side only: hides the tool, not real security) */
+    #risk-check:not(.is-unlocked) #acRoot,#risk-check:not(.is-unlocked)>.wrap>.risk-note{display:none}
+    #risk-check.is-unlocked .ac-lock{display:none}
+    .ac-lock{position:relative;max-width:620px;margin:0 auto;padding:30px clamp(20px,4vw,36px);border:1.5px solid rgba(232,190,98,.45);border-radius:22px;background:linear-gradient(160deg,rgba(70,36,118,.55),rgba(20,10,36,.7));box-shadow:0 22px 60px rgba(0,0,0,.35);text-align:center;color:#FFF4DD;font-family:'Kanit',system-ui,sans-serif}
+    .ac-lock-ic{width:46px;height:46px;color:#E8BE62;display:block;margin:0 auto 8px}
+    .ac-lock-kicker{display:block;color:#E8BE62;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+    .ac-lock h3{margin:6px 0 8px;font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.35;color:#FFF4DD;font-weight:500;text-wrap:balance}
+    .ac-lock p{margin:0 auto;max-width:46ch;color:#d7cedc;font-size:.95rem;line-height:1.65}
+    .ac-lock-form{margin-top:20px;text-align:left}
+    .ac-lock-form label{display:block;margin-bottom:6px;font-size:.9rem;color:#FFF4DD}
+    .ac-lock-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+    .ac-lock input{width:100%;min-height:48px;padding:10px 12px;border:1px solid rgba(180,140,255,.45);border-radius:12px;background:rgba(10,5,16,.75);color:#FFF4DD;font:500 1.05rem 'Kanit',sans-serif;letter-spacing:.06em;outline:none}
+    .ac-lock input:focus-visible{outline:3px solid #E8BE62;outline-offset:1px}
+    .ac-lock .ac-btn{min-height:48px;padding:10px 20px;border-radius:12px;font:600 1rem 'Kanit',sans-serif;cursor:pointer;color:#FFF4DD;border:1.5px solid rgba(232,190,98,.6);background:transparent}
+    .ac-lock .ac-btn.pri{background:linear-gradient(135deg,#FFEDB5 0%,#E8BE62 45%,#B8862B 100%);color:#1A0B2E;border-color:transparent}
+    .ac-lock-err{min-height:1.5em;margin:8px 0 0!important;max-width:none!important;color:#FF8FA2!important;font-size:.88rem!important}
+    .ac-lock-line{display:inline-flex;align-items:center;justify-content:center;margin-top:6px;text-decoration:none}
+    .ac-unlocked{margin:-18px 0 18px;color:#A996C4;font-size:.85rem}
+    .ac-unlocked button{background:none;border:0;padding:0;margin-left:6px;color:#F3D27E;text-decoration:underline;cursor:pointer;font:inherit}
+    @media(max-width:480px){.ac-lock-row{grid-template-columns:1fr}.ac-lock .ac-btn{width:100%}}
     .risk-note{margin:16px 0 0;color:var(--muted);font-size:.8rem}
     /* Premium embedded student story */
     .student-video{position:relative;padding:14px;border:1px solid rgba(253,230,138,.28);border-radius:32px;background:linear-gradient(145deg,rgba(253,230,138,.08),rgba(201,182,255,.08) 48%,rgba(255,255,255,.025));box-shadow:0 28px 72px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.08);overflow:hidden}
@@ -769,6 +789,8 @@
     </div><div class="wrap"><div class="proofbar" aria-label="ข้อมูลโปรแกรม"><div class="proofitem"><b>8+ ปี</b><span>ประสบการณ์ที่ปูเรียนรู้จากตลาด*</span></div><div class="proofitem"><b>2,000+</b><span>เพื่อน ๆ ใน Community สะสม*</span></div><div class="proofitem"><b>30+</b><span>บทเรียนที่ค่อย ๆ เรียนได้</span></div><div class="proofitem"><b>Weekly</b><span>มาเจอกันใน Live ตามตาราง</span></div></div><p class="source-note">*ข้อมูลจาก PU MoneyMind ณ วันที่ 29 กรกฎาคม 2026 ใช้ดูภาพรวมเท่านั้นนะ ไม่ได้แปลว่าทุกคนจะได้ผลลัพธ์เหมือนกัน</p></div></section>
 
     <section id="risk-check" data-page="1"><div class="wrap"><div class="heading"><span class="eyebrow">ATR lot size calculator</span><h2>คำนวณ Lot Size ตามความผันผวน (ATR)</h2><p>ตลาดเหวี่ยงแรง Stop Loss ต้องกว้างขึ้น Lot ก็ต้องเล็กลง เพื่อให้ขาดทุนเป็นเงินเท่าเดิมทุกไม้ ใส่ทุน ความเสี่ยง และค่า ATR แล้วดู Lot ได้ทันที</p></div>
+<div class="ac-lock" id="acLock"><svg class="ac-lock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="ac-lock-kicker">Members tool</span><h3>เครื่องมือนี้เปิดให้ใช้สำหรับผู้ที่มีรหัสเท่านั้น</h3><p>ใส่รหัสที่ได้รับจากทีม PU MoneyMind เพื่อเปิดใช้งานเครื่องคำนวณ ยังไม่มีรหัส ทักมาขอทาง LINE ได้เลย</p><form class="ac-lock-form" id="acLockForm" autocomplete="off"><label for="acCode">รหัสเข้าใช้งาน</label><div class="ac-lock-row"><input id="acCode" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="เช่น PUX-XXXX-XXXX" required><button class="ac-btn pri" type="submit">ปลดล็อก</button></div><p class="ac-lock-err" id="acLockErr" role="alert"></p></form><a class="ac-btn ac-lock-line track" data-cta="atr-code-request" href="https://lin.ee/N5oj5Q4" target="_blank" rel="noopener noreferrer">ขอรหัสผ่าน LINE</a></div>
+<p class="ac-unlocked" id="acUnlocked" hidden></p>
 <div class="ac" id="acRoot"><div class="ac-main">
 <form class="ac-ctl" id="acForm" autocomplete="off">
  <div class="ac-row2">
@@ -1075,6 +1097,38 @@
   let armed=0;
   $('acClrLog').onclick=()=>{if(!log.length)return;if(Date.now()-armed<4000){log=[];saveLog();renderLog();armed=0;$('acClrLog').textContent=L.clr;msg(L.cleared,'acLtoast')}else{armed=Date.now();$('acClrLog').textContent=L.clrAsk;setTimeout(()=>{$('acClrLog').textContent=L.clr},4000)}};
   fill();atrBox();render();renderLog();
+  })();
+  </script>
+  <script>
+  (()=>{
+  const sec=document.getElementById('risk-check'),form=document.getElementById('acLockForm');if(!sec||!form)return;
+  const EN=document.documentElement.lang==='en';
+  const SALT='3446cf4137c54616',TIERS={'9d0d3fb67c7d04afccc726e9233d5c32f23c2c84e4b3105022ef955b8ce57227':{months:4},'6e83bc17db33c37abaed868309d7be0be26f1ede2fea429c619f53fb0e572b44':{days:7}};
+  const KEY='pumm.atr.access';
+  const T=EN?{bad:'That code is not valid. Please check it and try again.',empty:'Please enter your access code.',until:d=>`Calculator unlocked on this device until ${d}.`,lock:'Lock it again',noCrypto:'This browser cannot check the code. Please try another browser.'}
+           :{bad:'รหัสไม่ถูกต้อง ลองเช็กอีกครั้งนะ',empty:'กรุณาใส่รหัสก่อนนะ',until:d=>`เปิดใช้งานเครื่องคำนวณในเครื่องนี้ได้ถึง ${d}`,lock:'ล็อกอีกครั้ง',noCrypto:'เบราว์เซอร์นี้ตรวจรหัสไม่ได้ ลองเปิดด้วยเบราว์เซอร์อื่นนะ'};
+  const fmt=t=>new Date(t).toLocaleDateString(EN?'en-GB':'th-TH',{day:'numeric',month:'long',year:'numeric'});
+  const note=document.getElementById('acUnlocked'),err=document.getElementById('acLockErr');
+  function show(exp){
+   sec.classList.add('is-unlocked');note.hidden=false;
+   note.innerHTML='';note.append(T.until(fmt(exp)));
+   const b=document.createElement('button');b.type='button';b.textContent=T.lock;b.onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}sec.classList.remove('is-unlocked');note.hidden=true;document.getElementById('acCode').value=''};note.append(b);
+   window.dispatchEvent(new Event('resize'));
+  }
+  try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&TIERS[s.h]&&s.exp>Date.now())show(s.exp);else localStorage.removeItem(KEY)}catch(e){}
+  async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  form.addEventListener('submit',async e=>{
+   e.preventDefault();err.textContent='';
+   const code=document.getElementById('acCode').value.trim().toUpperCase().replace(/\s+/g,'');
+   if(!code){err.textContent=T.empty;return}
+   if(!(window.crypto&&crypto.subtle)){err.textContent=T.noCrypto;return}
+   const h=await sha(SALT+':'+code),tier=TIERS[h];
+   if(!tier){err.textContent=T.bad;return}
+   const d=new Date();if(tier.months)d.setMonth(d.getMonth()+tier.months);else d.setDate(d.getDate()+tier.days);
+   try{localStorage.setItem(KEY,JSON.stringify({h,exp:d.getTime()}))}catch(e){}
+   show(d.getTime());
+   const detail={cta:'atr-unlock',page:location.pathname};window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'atr_unlock',...detail});
+  });
   })();
   </script>
 
