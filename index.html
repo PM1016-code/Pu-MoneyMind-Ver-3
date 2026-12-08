@@ -789,7 +789,7 @@
     </div><div class="wrap"><div class="proofbar" aria-label="ข้อมูลโปรแกรม"><div class="proofitem"><b>8+ ปี</b><span>ประสบการณ์ที่ปูเรียนรู้จากตลาด*</span></div><div class="proofitem"><b>2,000+</b><span>เพื่อน ๆ ใน Community สะสม*</span></div><div class="proofitem"><b>30+</b><span>บทเรียนที่ค่อย ๆ เรียนได้</span></div><div class="proofitem"><b>Weekly</b><span>มาเจอกันใน Live ตามตาราง</span></div></div><p class="source-note">*ข้อมูลจาก PU MoneyMind ณ วันที่ 29 กรกฎาคม 2026 ใช้ดูภาพรวมเท่านั้นนะ ไม่ได้แปลว่าทุกคนจะได้ผลลัพธ์เหมือนกัน</p></div></section>
 
     <section id="risk-check" data-page="1"><div class="wrap"><div class="heading"><span class="eyebrow">ATR lot size calculator</span><h2>คำนวณ Lot Size ตามความผันผวน (ATR)</h2><p>ตลาดเหวี่ยงแรง Stop Loss ต้องกว้างขึ้น Lot ก็ต้องเล็กลง เพื่อให้ขาดทุนเป็นเงินเท่าเดิมทุกไม้ ใส่ทุน ความเสี่ยง และค่า ATR แล้วดู Lot ได้ทันที</p></div>
-<div class="ac-lock" id="acLock"><svg class="ac-lock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="ac-lock-kicker">Members tool</span><h3>เครื่องมือนี้เปิดให้ใช้สำหรับผู้ที่มีรหัสเท่านั้น</h3><p>ใส่รหัสที่ได้รับจากทีม PU MoneyMind เพื่อเปิดใช้งานเครื่องคำนวณ ยังไม่มีรหัส ทักมาขอทาง LINE ได้เลย</p><form class="ac-lock-form" id="acLockForm" autocomplete="off"><label for="acCode">รหัสเข้าใช้งาน</label><div class="ac-lock-row"><input id="acCode" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="เช่น PUX-XXXX-XXXX" required><button class="ac-btn pri" type="submit">ปลดล็อก</button></div><p class="ac-lock-err" id="acLockErr" role="alert"></p></form><a class="ac-btn ac-lock-line track" data-cta="atr-code-request" href="https://lin.ee/N5oj5Q4" target="_blank" rel="noopener noreferrer">ขอรหัสผ่าน LINE</a></div>
+<div class="ac-lock" id="acLock"><svg class="ac-lock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="ac-lock-kicker">Members tool</span><h3>เครื่องมือนี้เปิดให้ใช้สำหรับผู้ที่มีรหัสเท่านั้น</h3><p>ใส่รหัสที่ได้รับจากทีม PU MoneyMind เพื่อเปิดใช้งานเครื่องคำนวณ ยังไม่มีรหัส ทักมาขอทาง LINE ได้เลย</p><form class="ac-lock-form" id="acLockForm" autocomplete="off"><label for="acCode">รหัสเข้าใช้งาน</label><div class="ac-lock-row"><input id="acCode" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="เช่น PUM-1234" required><button class="ac-btn pri" type="submit">ปลดล็อก</button></div><p class="ac-lock-err" id="acLockErr" role="alert"></p></form><a class="ac-btn ac-lock-line track" data-cta="atr-code-request" href="https://lin.ee/N5oj5Q4" target="_blank" rel="noopener noreferrer">ขอรหัสผ่าน LINE</a></div>
 <p class="ac-unlocked" id="acUnlocked" hidden></p>
 <div class="ac" id="acRoot"><div class="ac-main">
 <form class="ac-ctl" id="acForm" autocomplete="off">
@@ -1103,7 +1103,7 @@
   (()=>{
   const sec=document.getElementById('risk-check'),form=document.getElementById('acLockForm');if(!sec||!form)return;
   const EN=document.documentElement.lang==='en';
-  const SALT='3446cf4137c54616',TIERS={'9d0d3fb67c7d04afccc726e9233d5c32f23c2c84e4b3105022ef955b8ce57227':{months:4},'6e83bc17db33c37abaed868309d7be0be26f1ede2fea429c619f53fb0e572b44':{days:7}};
+  const SALT='73f706196632c8f9',TIERS={'443f63c289866db08468093536f4ad5af7b6b15dd0ce29a1474928cabac12ea8':{months:4},'41a6522fdde612af5dbbf782bd0e4b6d4e611bd5ddf2a995f45543d60aa8cfcb':{days:7}};
   const KEY='pumm.atr.access';
   const T=EN?{bad:'That code is not valid. Please check it and try again.',empty:'Please enter your access code.',until:d=>`Calculator unlocked on this device until ${d}.`,lock:'Lock it again',noCrypto:'This browser cannot check the code. Please try another browser.'}
            :{bad:'รหัสไม่ถูกต้อง ลองเช็กอีกครั้งนะ',empty:'กรุณาใส่รหัสก่อนนะ',until:d=>`เปิดใช้งานเครื่องคำนวณในเครื่องนี้ได้ถึง ${d}`,lock:'ล็อกอีกครั้ง',noCrypto:'เบราว์เซอร์นี้ตรวจรหัสไม่ได้ ลองเปิดด้วยเบราว์เซอร์อื่นนะ'};
@@ -1119,7 +1119,7 @@
   async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
   form.addEventListener('submit',async e=>{
    e.preventDefault();err.textContent='';
-   const code=document.getElementById('acCode').value.trim().toUpperCase().replace(/\s+/g,'');
+   const code=document.getElementById('acCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
    if(!code){err.textContent=T.empty;return}
    if(!(window.crypto&&crypto.subtle)){err.textContent=T.noCrypto;return}
    const h=await sha(SALT+':'+code),tier=TIERS[h];
